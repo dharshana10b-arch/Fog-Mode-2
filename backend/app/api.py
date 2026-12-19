@@ -1,0 +1,136 @@
+"""FastAPI application entrypoint for Fog-Mode-2."""
+
+import os
+from typing import List, Optional
+
+from fastapi import Body, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.evaluation_engine import evaluate_scenarios
+from app.models import (
+    EvaluationRunRequest,
+    EvaluationRunResponse,
+    HealthResponse,
+    RecoveryOptionsRequest,
+    RecoveryOptionsResponse,
+    ScenarioSummary,
+    SimulationRunRequest,
+    SimulationRunResponse,
+)
+from app.recovery_engine import find_recovery_options
+from app.simulation_engine import (
+    get_scenario,
+    list_scenario_summaries,
+    run_scenario_simulation,
+)
+
+app = FastAPI(
+    title="Fog-Mode-2 API",
+    description=(
+        "Uncertainty-aware railway connection protection system. "
+        "All demo train, weather, ETA, and reservation data are simulated."
+    ),
+    version="0.1.0",
+)
+
+cors_origins_env = os.getenv(
+    "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+)
+cors_origins = [origin.strip() for origin in cors_origins_env.split(",") if origin.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health", response_model=HealthResponse, tags=["system"])
+def health_check() -> HealthResponse:
+    """Basic health endpoint confirming the FastAPI backend is running."""
+    return HealthResponse(
+        status="ok",
+        service="fog-mode-2-backend",
+        stage=1,
+        simulated_data=True,
+    )
+
+
+@app.get(
+    "/simulation/scenarios",
+    response_model=List[ScenarioSummary],
+    tags=["simulation"],
+)
+def get_simulation_scenarios() -> List[ScenarioSummary]:
+    """List predefined simulated Delhi-Kanpur-Lucknow corridor scenarios."""
+    return list_scenario_summaries()
+
+
+@app.post(
+    "/simulation/run",
+    response_model=SimulationRunResponse,
+    tags=["simulation"],
+)
+def run_simulation(request: SimulationRunRequest) -> SimulationRunResponse:
+    """Run a single simulated scenario and return ETAs, fog, and alert timeline."""
+    try:
+        scenario = get_scenario(request.scenario_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    journey_updates = {}
+    if request.incoming_train_id is not None:
+        journey_updates["incoming_train_id"] = request.incoming_train_id
+    if request.connecting_train_id is not None:
+        journey_updates["connecting_train_id"] = request.connecting_train_id
+    if request.min_transfer_minutes is not None:
+        journey_updates["min_transfer_minutes"] = request.min_transfer_minutes
+    if request.max_transfer_minutes is not None:
+        journey_updates["max_transfer_minutes"] = request.max_transfer_minutes
+    if request.safety_buffer_minutes is not None:
+        journey_updates["safety_buffer_minutes"] = request.safety_buffer_minutes
+    if request.passenger_action_minutes is not None:
+        journey_updates["passenger_action_minutes"] = request.passenger_action_minutes
+
+    if journey_updates:
+        merged_journey = scenario.journey.model_dump()
+        merged_journey.update(journey_updates)
+        try:
+            validated_journey = scenario.journey.__class__.model_validate(merged_journey)
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        scenario = scenario.model_copy(update={"journey": validated_journey})
+
+    return run_scenario_simulation(
+        scenario,
+        update_interval_minutes=request.update_interval_minutes,
+        seed_override=request.seed,
+        fog_severity_override=request.fog_severity_override,
+        config=request.config,
+    )
+
+
+@app.post(
+    "/evaluation/run",
+    response_model=EvaluationRunResponse,
+    tags=["evaluation"],
+)
+def run_evaluation(
+    request: Optional[EvaluationRunRequest] = Body(default=None),
+) -> EvaluationRunResponse:
+    """Evaluate Fog Mode against Baseline A and Baseline B across scenarios."""
+    return evaluate_scenarios(request=request)
+
+
+@app.post(
+    "/recovery/options",
+    response_model=RecoveryOptionsResponse,
+    tags=["recovery"],
+)
+def get_recovery_options(
+    request: RecoveryOptionsRequest,
+) -> RecoveryOptionsResponse:
+    """Return up to the next three alternative trains when connection recovery is needed."""
+    return find_recovery_options(request)

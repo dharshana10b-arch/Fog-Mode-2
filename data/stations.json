@@ -1,0 +1,64 @@
+{
+  "_simulated": true,
+  "_notice": "All demo station data in this file is simulated for Fog-Mode-2 (Delhi-Kanpur-Lucknow corridor).",
+  "stations": [
+    {
+      "station_code": "NDLS",
+      "name": "New Delhi (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 0,
+      "simulated": true
+    },
+    {
+      "station_code": "GZB",
+      "name": "Ghaziabad Junction (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 26,
+      "simulated": true
+    },
+    {
+      "station_code": "ALJN",
+      "name": "Aligarh Junction (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 132,
+      "simulated": true
+    },
+    {
+      "station_code": "TDL",
+      "name": "Tundla Junction (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 210,
+      "simulated": true
+    },
+    {
+      "station_code": "CNB",
+      "name": "Kanpur Central (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 440,
+      "is_interchange": true,
+      "simulated": true
+    },
+    {
+      "station_code": "LKO",
+      "name": "Lucknow Charbagh (Simulated)",
+      "corridor": "DEL-CNB-LKO",
+      "km_from_origin": 514,
+      "is_interchange": true,
+      "simulated": true
+    },
+    {
+      "station_code": "AGC",
+      "name": "Agra Cantt (Simulated)",
+      "corridor": "AGC-JHS-BPL",
+      "km_from_origin": 0,
+      "simulated": true
+    },
+    {
+      "station_code": "JHS",
+      "name": "Virangana Lakshmibai Jhansi (Simulated)",
+      "corridor": "AGC-JHS-BPL",
+      "km_from_origin": 215,
+      "simulated": true
+    }
+  ]
+}

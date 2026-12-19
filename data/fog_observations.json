@@ -1,0 +1,69 @@
+{
+  "_simulated": true,
+  "_notice": "All demo fog and weather observation data in this file is simulated for Fog-Mode-2.",
+  "observations": [
+    {
+      "observation_id": "FOG-DEL-NONE-01",
+      "route_id": "DEL-CNB-LKO",
+      "section_id": "NDLS-GZB",
+      "observed_at": "2026-12-18T11:30:00Z",
+      "severity": "NONE",
+      "visibility_meters": 2200.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-DEL-LIGHT-01",
+      "route_id": "DEL-CNB-LKO",
+      "section_id": "GZB-ALJN",
+      "observed_at": "2026-12-18T11:35:00Z",
+      "severity": "LIGHT",
+      "visibility_meters": 650.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-DEL-MOD-01",
+      "route_id": "DEL-CNB-LKO",
+      "section_id": "ALJN-TDL",
+      "observed_at": "2026-12-18T11:40:00Z",
+      "severity": "MODERATE",
+      "visibility_meters": 260.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-DEL-DENSE-01",
+      "route_id": "DEL-CNB-LKO",
+      "section_id": "TDL-CNB",
+      "observed_at": "2026-12-18T11:45:00Z",
+      "severity": "DENSE",
+      "visibility_meters": 75.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-DEL-STALE-01",
+      "route_id": "DEL-CNB-LKO",
+      "section_id": "TDL-CNB",
+      "observed_at": "2026-12-18T09:15:00Z",
+      "severity": "DENSE",
+      "visibility_meters": 60.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-OTHER-DENSE-01",
+      "route_id": "AGC-JHS-BPL",
+      "section_id": "AGC-JHS",
+      "observed_at": "2026-12-18T11:45:00Z",
+      "severity": "DENSE",
+      "visibility_meters": 50.0,
+      "simulated": true
+    },
+    {
+      "observation_id": "FOG-CNB-MOD-01",
+      "route_id": "DEL-CNB-ALT",
+      "section_id": "CNB-UN",
+      "observed_at": "2026-12-18T11:42:00Z",
+      "severity": "MODERATE",
+      "visibility_meters": 240.0,
+      "simulated": true
+    }
+  ]
+}

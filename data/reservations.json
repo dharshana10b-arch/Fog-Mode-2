@@ -1,0 +1,97 @@
+{
+  "_simulated": true,
+  "_notice": "All demo reservation availability data in this file is simulated for Fog-Mode-2.",
+  "reservations": [
+    {
+      "train_id": "SIM-12180",
+      "status": "CONFIRMED",
+      "available_seats": 18,
+      "notes": "Simulated original connecting service.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-11109",
+      "status": "CONFIRMED",
+      "available_seats": 24,
+      "notes": "Simulated confirmed seats available in Chair Car.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12004-L",
+      "status": "UNAVAILABLE",
+      "available_seats": 0,
+      "notes": "Simulated service sold out / charting closed.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12536",
+      "status": "RAC",
+      "available_seats": 6,
+      "notes": "Simulated RAC-12 status; shared berth subject to charting.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14115",
+      "status": "WAITLISTED",
+      "available_seats": 0,
+      "notes": "Simulated WL-8 status; confirmation not guaranteed.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15008",
+      "status": "UNKNOWN",
+      "available_seats": null,
+      "notes": "Simulated reservation feed unavailable; seat availability unknown.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14101",
+      "status": "CONFIRMED",
+      "available_seats": 14,
+      "notes": "Simulated original connecting service.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14105",
+      "status": "CONFIRMED",
+      "available_seats": 31,
+      "notes": "Simulated confirmed seats available.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14111",
+      "status": "RAC",
+      "available_seats": 4,
+      "notes": "Simulated RAC-5 availability.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15068",
+      "status": "CONFIRMED",
+      "available_seats": 10,
+      "notes": "Simulated original connecting service.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15072",
+      "status": "CONFIRMED",
+      "available_seats": 19,
+      "notes": "Simulated confirmed seats available.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15080",
+      "status": "WAITLISTED",
+      "available_seats": 0,
+      "notes": "Simulated WL-14 status.",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-11808",
+      "status": "CONFIRMED",
+      "available_seats": 22,
+      "notes": "Simulated unrelated corridor service.",
+      "simulated": true
+    }
+  ]
+}

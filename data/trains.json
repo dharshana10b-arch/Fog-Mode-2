@@ -1,0 +1,193 @@
+{
+  "_simulated": true,
+  "_notice": "All demo train data and schedules in this file are simulated for Fog-Mode-2 (Delhi-Kanpur-Lucknow corridor).",
+  "trains": [
+    {
+      "train_id": "SIM-12004",
+      "name": "Simulated Lucknow Swarna Shatabdi",
+      "route_id": "DEL-CNB-LKO",
+      "origin": "NDLS",
+      "destination": "LKO",
+      "role": "incoming",
+      "scheduled_departure": "2026-12-18T06:10:00Z",
+      "scheduled_arrival": "2026-12-18T11:20:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12420",
+      "name": "Simulated Gomti Express",
+      "route_id": "DEL-CNB-LKO",
+      "origin": "NDLS",
+      "destination": "LKO",
+      "role": "incoming",
+      "scheduled_departure": "2026-12-18T06:25:00Z",
+      "scheduled_arrival": "2026-12-18T11:25:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12556",
+      "name": "Simulated Gorakhdham Superfast",
+      "route_id": "DEL-CNB-CNB",
+      "origin": "NDLS",
+      "destination": "CNB",
+      "role": "incoming",
+      "scheduled_departure": "2026-12-18T06:00:00Z",
+      "scheduled_arrival": "2026-12-18T11:25:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-22418",
+      "name": "Simulated Mahamana Express",
+      "route_id": "DEL-CNB-LKO",
+      "origin": "NDLS",
+      "destination": "CNB",
+      "role": "incoming",
+      "scheduled_departure": "2026-12-18T06:15:00Z",
+      "scheduled_arrival": "2026-12-18T11:20:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12180",
+      "name": "Simulated Kanpur-Lucknow Intercity",
+      "route_id": "CNB-LKO-CONN",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "connecting",
+      "scheduled_departure": "2026-12-18T12:00:00Z",
+      "scheduled_arrival": "2026-12-18T13:25:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-11109",
+      "name": "Simulated Jhansi-Lucknow Intercity",
+      "route_id": "CNB-LKO-ALT",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T12:35:00Z",
+      "scheduled_arrival": "2026-12-18T14:05:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12004-L",
+      "name": "Simulated Shatabdi Link CNB-LKO",
+      "route_id": "CNB-LKO-ALT",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T13:05:00Z",
+      "scheduled_arrival": "2026-12-18T14:25:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-12536",
+      "name": "Simulated Kanpur-Lucknow Garib Rath Link",
+      "route_id": "CNB-LKO-ALT",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T13:25:00Z",
+      "scheduled_arrival": "2026-12-18T14:55:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14115",
+      "name": "Simulated Kanpur-Gomti Nagar Express",
+      "route_id": "CNB-LKO-ALT",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T14:15:00Z",
+      "scheduled_arrival": "2026-12-18T15:50:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15008",
+      "name": "Simulated Kanpur-Lucknow Evening Special",
+      "route_id": "CNB-LKO-ALT",
+      "origin": "CNB",
+      "destination": "LKO",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T15:20:00Z",
+      "scheduled_arrival": "2026-12-18T17:05:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14101",
+      "name": "Simulated Kanpur-Prayagraj Express",
+      "route_id": "CNB-PRYJ-CONN",
+      "origin": "CNB",
+      "destination": "PRYJ",
+      "role": "connecting",
+      "scheduled_departure": "2026-12-18T12:00:00Z",
+      "scheduled_arrival": "2026-12-18T14:50:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14105",
+      "name": "Simulated Kanpur-Prayagraj Intercity",
+      "route_id": "CNB-PRYJ-ALT",
+      "origin": "CNB",
+      "destination": "PRYJ",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T12:45:00Z",
+      "scheduled_arrival": "2026-12-18T15:35:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-14111",
+      "name": "Simulated Sangam Link Express",
+      "route_id": "CNB-PRYJ-ALT",
+      "origin": "CNB",
+      "destination": "PRYJ",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T14:10:00Z",
+      "scheduled_arrival": "2026-12-18T17:15:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15068",
+      "name": "Simulated Lucknow-Gorakhpur Link",
+      "route_id": "LKO-GKP-CONN",
+      "origin": "LKO",
+      "destination": "GKP",
+      "role": "connecting",
+      "scheduled_departure": "2026-12-18T12:00:00Z",
+      "scheduled_arrival": "2026-12-18T16:30:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15072",
+      "name": "Simulated Awadh Express Link",
+      "route_id": "LKO-GKP-ALT",
+      "origin": "LKO",
+      "destination": "GKP",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T13:10:00Z",
+      "scheduled_arrival": "2026-12-18T17:55:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-15080",
+      "name": "Simulated Gorakhpur Intercity Special",
+      "route_id": "LKO-GKP-ALT",
+      "origin": "LKO",
+      "destination": "GKP",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T14:40:00Z",
+      "scheduled_arrival": "2026-12-18T19:20:00Z",
+      "simulated": true
+    },
+    {
+      "train_id": "SIM-11808",
+      "name": "Simulated Agra-Jhansi Shuttle",
+      "route_id": "AGC-JHS-ALT",
+      "origin": "AGC",
+      "destination": "JHS",
+      "role": "alternative",
+      "scheduled_departure": "2026-12-18T12:30:00Z",
+      "scheduled_arrival": "2026-12-18T15:10:00Z",
+      "simulated": true
+    }
+  ]
+}

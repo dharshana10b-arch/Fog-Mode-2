@@ -1,0 +1,2148 @@
+{
+  "_simulated": true,
+  "_notice": "All 50 demo scenarios on the Delhi-Kanpur-Lucknow corridor are simulated for Fog-Mode-2.",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "title": "Early Delay Recovers Ahead of Kanpur",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12004 starts with +28m delay and trends toward +4m.",
+      "journey": {
+        "journey_id": "JRN-001",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 101,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 28.0,
+        "final_delay_minutes": 4.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:17:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Recovers well before Kanpur Central interchange."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-002",
+      "title": "Gomti Express Recovers After Tundla",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12420 starts with +24m delay and trends toward +3m.",
+      "journey": {
+        "journey_id": "JRN-002",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:05:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 102,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 24.0,
+        "final_delay_minutes": 3.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:30:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Warning issued in window; train recovers cleanly."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-003",
+      "title": "Early-Window Warning Then Full Recovery",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12004 starts with +22m delay and trends toward +0m.",
+      "journey": {
+        "journey_id": "JRN-003",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 103,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 22.0,
+        "final_delay_minutes": 0.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:21:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": false,
+        "notes": "Recovers from +22m to +1m; connection made."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-004",
+      "title": "Minor Delay Recovers With Ample Buffer",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-22418 starts with +20m delay and trends toward +4m.",
+      "journey": {
+        "journey_id": "JRN-004",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:00:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 104,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 20.0,
+        "final_delay_minutes": 4.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:03:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": false,
+        "notes": "Large 60m scheduled margin; Baseline A false-alerts early."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-005",
+      "title": "Moderate Delay Recovers to Tight Margin",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12556 starts with +25m delay and trends toward +10m.",
+      "journey": {
+        "journey_id": "JRN-005",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 105,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 25.0,
+        "final_delay_minutes": 10.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:36:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Recovers from +25m to +11m; arrives 11:36, reaches 11:50."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-006",
+      "title": "Delayed Out of Ghaziabad, Recovers Near Aligarh",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12420 starts with +30m delay and trends toward +5m.",
+      "journey": {
+        "journey_id": "JRN-006",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 106,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 30.0,
+        "final_delay_minutes": 5.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:16:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": false,
+        "notes": "Recovers smoothly; connection comfortably made."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-007",
+      "title": "Partial Recovery Still Misses Tight Link",
+      "category": "recovering_delay",
+      "description": "Simulated SIM-12004 starts with +26m delay and trends toward +15m.",
+      "journey": {
+        "journey_id": "JRN-007",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:35:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 107,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 26.0,
+        "final_delay_minutes": 15.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": true,
+        "notes": "Recovers partially from +26m to +16m (11:51), still misses 12:00."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-008",
+      "title": "Progressive Signal Delay Before Kanpur",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-12004 delay worsens from +6m to +30m.",
+      "journey": {
+        "journey_id": "JRN-008",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 108,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 30.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:52:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "ETA worsens past departure; missed connection."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-009",
+      "title": "Slow Freight Ahead Causes Worsening Delay",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-12420 delay worsens from +5m to +25m.",
+      "journey": {
+        "journey_id": "JRN-009",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 109,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 5.0,
+        "final_delay_minutes": 25.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:52:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "ETA stays below 12:00 until late, leaving <10m transfer."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-010",
+      "title": "Gradual Creep Erodes Transfer Margin",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-22418 delay worsens from +4m to +20m.",
+      "journey": {
+        "journey_id": "JRN-010",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 110,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 4.0,
+        "final_delay_minutes": 20.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": true,
+        "notes": "Arrives 11:51, misses 12:00 (Baseline B stays silent if ETA<=12:00)."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-011",
+      "title": "Severe Escalating Delay on Shatabdi",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-12004 delay worsens from +10m to +52m.",
+      "journey": {
+        "journey_id": "JRN-011",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 111,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 10.0,
+        "final_delay_minutes": 52.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T12:10:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "Severe miss; CRITICAL state reached before deadline."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-012",
+      "title": "Worsening Delay That Barely Holds",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-12556 delay worsens from +4m to +24m.",
+      "journey": {
+        "journey_id": "JRN-012",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:05:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 112,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 4.0,
+        "final_delay_minutes": 24.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:27:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Arrives 11:27, reaches 11:41 <= 12:00; tight hold."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-013",
+      "title": "Congestion Near Tundla Worsens ETA",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-12420 delay worsens from +8m to +28m.",
+      "journey": {
+        "journey_id": "JRN-013",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 113,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 8.0,
+        "final_delay_minutes": 28.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:54:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Misses connection at 12:09."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-014",
+      "title": "Severe Corridor Hold Near Aligarh",
+      "category": "worsening_delay",
+      "description": "Simulated SIM-22418 delay worsens from +12m to +46m.",
+      "journey": {
+        "journey_id": "JRN-014",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:25:00Z",
+        "update_interval_minutes": 10,
+        "seed": 114,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 12.0,
+        "final_delay_minutes": 46.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.8,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T12:08:00Z",
+        "actual_transfer_minutes": 12.0,
+        "connection_missed": true,
+        "notes": "Misses connection cleanly; early warning fires."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-015",
+      "title": "Punctual Until Aligarh Then Delayed",
+      "category": "late_onset_delay",
+      "description": "Simulated SIM-12004 runs near schedule before incurring late delay to +26m.",
+      "journey": {
+        "journey_id": "JRN-015",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 115,
+        "pattern": "LATE_ONSET_DELAY",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 26.0,
+        "onset_minutes_after_start": 45.0,
+        "noise_std_minutes": 0.6,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:52:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "On time for 45m, then deteriorates past margin."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-016",
+      "title": "Late Speed Restriction Past Tundla",
+      "category": "late_onset_delay",
+      "description": "Simulated SIM-12420 runs near schedule before incurring late delay to +20m.",
+      "journey": {
+        "journey_id": "JRN-016",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 116,
+        "pattern": "LATE_ONSET_DELAY",
+        "initial_delay_minutes": 1.0,
+        "final_delay_minutes": 20.0,
+        "onset_minutes_after_start": 50.0,
+        "noise_std_minutes": 0.6,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": true,
+        "notes": "Arrives 11:51, misses 12:00 transfer."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-017",
+      "title": "Punctual Start Followed by 15m Hold",
+      "category": "late_onset_delay",
+      "description": "Simulated SIM-22418 runs near schedule before incurring late delay to +16m.",
+      "journey": {
+        "journey_id": "JRN-017",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 117,
+        "pattern": "LATE_ONSET_DELAY",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 16.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.6,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:25:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Ample 50m margin absorbs 15m late delay; Baseline A false-alerts."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-018",
+      "title": "Sudden Approach Delay Outside Kanpur",
+      "category": "late_onset_delay",
+      "description": "Simulated SIM-12556 runs near schedule before incurring late delay to +32m.",
+      "journey": {
+        "journey_id": "JRN-018",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 118,
+        "pattern": "LATE_ONSET_DELAY",
+        "initial_delay_minutes": 2.0,
+        "final_delay_minutes": 32.0,
+        "onset_minutes_after_start": 60.0,
+        "noise_std_minutes": 0.6,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:59:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Late spike causes missed connection."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-019",
+      "title": "Brief Late Delay Absorbed by Margin",
+      "category": "late_onset_delay",
+      "description": "Simulated SIM-12004 runs near schedule before incurring late delay to +14m.",
+      "journey": {
+        "journey_id": "JRN-019",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T09:45:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 119,
+        "pattern": "LATE_ONSET_DELAY",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 14.0,
+        "onset_minutes_after_start": 55.0,
+        "noise_std_minutes": 0.6,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:28:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Arrives 11:28, catches 12:00 easily; Baseline A false-alerts."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-020",
+      "title": "Punctual Shatabdi Safe Connection",
+      "category": "stable_journey",
+      "description": "Simulated SIM-12004 maintains steady +0m offset.",
+      "journey": {
+        "journey_id": "JRN-020",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 120,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 0.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:16:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Completely safe; no alerts expected."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-021",
+      "title": "Steady 13m Delay With 45m Scheduled Margin",
+      "category": "stable_journey",
+      "description": "Simulated SIM-12420 maintains steady +13m offset.",
+      "journey": {
+        "journey_id": "JRN-021",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 121,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 13.0,
+        "final_delay_minutes": 13.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:28:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Baseline A triggers false alert (>10m); Fog Mode sees 32m margin -> SAFE."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-022",
+      "title": "Steady 15m Delay With 50m Scheduled Margin",
+      "category": "stable_journey",
+      "description": "Simulated SIM-22418 maintains steady +15m offset.",
+      "journey": {
+        "journey_id": "JRN-022",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 122,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 15.0,
+        "final_delay_minutes": 15.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:25:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": false,
+        "notes": "Baseline A triggers false alert; connection safely made at 11:40."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-023",
+      "title": "Tight Schedule Steady 8m Delay Misses Link",
+      "category": "stable_journey",
+      "description": "Simulated SIM-12556 maintains steady +8m offset.",
+      "journey": {
+        "journey_id": "JRN-023",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:43:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 123,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 8.0,
+        "final_delay_minutes": 8.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:52:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "Delay < 10m & ETA 11:51 < 12:00 so BOTH baselines miss it; Fog Mode catches 9m margin!"
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-024",
+      "title": "Tight Schedule Steady 9m Delay Misses Link",
+      "category": "stable_journey",
+      "description": "Simulated SIM-12004 maintains steady +9m offset.",
+      "journey": {
+        "journey_id": "JRN-024",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:42:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 124,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 9.0,
+        "final_delay_minutes": 9.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Delay 9m (<10m) & ETA 11:51 (<12:00); only margin-aware Fog Mode alerts."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-025",
+      "title": "Steady 5m Delay Comfortable Connection",
+      "category": "stable_journey",
+      "description": "Simulated SIM-12420 maintains steady +5m offset.",
+      "journey": {
+        "journey_id": "JRN-025",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 125,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 5.0,
+        "final_delay_minutes": 5.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:25:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Safe steady run; all approaches stay quiet."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-026",
+      "title": "Feed Drops After 30m During On-Time Run",
+      "category": "stale_updates",
+      "description": "Simulated telemetry stops updating 30m after simulation start.",
+      "journey": {
+        "journey_id": "JRN-026",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 126,
+        "pattern": "STALE_FEED",
+        "initial_delay_minutes": 2.0,
+        "final_delay_minutes": 4.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": 30.0
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:23:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Feed stops; Fog Mode enters UNCERTAIN rather than assuming safe."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-027",
+      "title": "Feed Drops During Moderate Delay Then Misses",
+      "category": "stale_updates",
+      "description": "Simulated telemetry stops updating 25m after simulation start.",
+      "journey": {
+        "journey_id": "JRN-027",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 127,
+        "pattern": "STALE_FEED",
+        "initial_delay_minutes": 14.0,
+        "final_delay_minutes": 18.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": 25.0
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:52:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "Stale feed freezes at +16m while actual arrival slips to +22m."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-028",
+      "title": "Feed Goes Stale Near Kanpur Outer",
+      "category": "stale_updates",
+      "description": "Simulated telemetry stops updating 35m after simulation start.",
+      "journey": {
+        "journey_id": "JRN-028",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 128,
+        "pattern": "STALE_FEED",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 8.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": 35.0
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:23:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Feed ages >30m -> UNCERTAIN; passenger makes connection."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-029",
+      "title": "Early Delay Followed by Stale Telemetry",
+      "category": "stale_updates",
+      "description": "Simulated telemetry stops updating 20m after simulation start.",
+      "journey": {
+        "journey_id": "JRN-029",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:00:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 129,
+        "pattern": "STALE_FEED",
+        "initial_delay_minutes": 18.0,
+        "final_delay_minutes": 22.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": 20.0
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Warning before cutoff, then transitions to UNCERTAIN when telemetry ages."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-030",
+      "title": "Telemetry Offline Entire Journey (Safe Outcome)",
+      "category": "missing_updates",
+      "description": "No simulated ETA updates are received during the evaluation window.",
+      "journey": {
+        "journey_id": "JRN-030",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 130,
+        "pattern": "MISSING_FEED",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 0.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:17:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Zero updates -> UNCERTAIN with miss_probability=None; train arrives safely."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-031",
+      "title": "Telemetry Offline Entire Journey (Missed Outcome)",
+      "category": "missing_updates",
+      "description": "No simulated ETA updates are received during the evaluation window.",
+      "journey": {
+        "journey_id": "JRN-031",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:35:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 131,
+        "pattern": "MISSING_FEED",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 0.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:53:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Zero updates -> UNCERTAIN; connection missed without ETA telemetry."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-032",
+      "title": "Telemetry Offline With Moderate Fog Advisory",
+      "category": "missing_updates",
+      "description": "No simulated ETA updates are received during the evaluation window.",
+      "journey": {
+        "journey_id": "JRN-032",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:30:00Z",
+        "update_interval_minutes": 10,
+        "seed": 132,
+        "pattern": "MISSING_FEED",
+        "initial_delay_minutes": 0.0,
+        "final_delay_minutes": 0.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [
+        "FOG-DEL-MOD-01"
+      ],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:26:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Zero ETA updates with fresh fog observation -> UNCERTAIN."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-033",
+      "title": "Moderate Fog Near Aligarh Widens Tight Margin",
+      "category": "fresh_moderate_fog",
+      "description": "Fresh MODERATE winter fog observation on DEL-CNB-LKO widens ETA uncertainty.",
+      "journey": {
+        "journey_id": "JRN-033",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:32:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:40:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 133,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 9.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-MOD-33",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "ALJN-CNB",
+          "observed_at": "2026-12-18T11:10:00Z",
+          "severity": "MODERATE",
+          "visibility_meters": 250.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:42:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Moderate fog raises risk on 20m margin; Baseline A (<10m) stays silent."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-034",
+      "title": "Moderate Fog With Ample Scheduled Buffer",
+      "category": "fresh_moderate_fog",
+      "description": "Fresh MODERATE winter fog observation on DEL-CNB-LKO widens ETA uncertainty.",
+      "journey": {
+        "journey_id": "JRN-034",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:40:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 134,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 5.0,
+        "final_delay_minutes": 6.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-MOD-34",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "ALJN-CNB",
+          "observed_at": "2026-12-18T11:10:00Z",
+          "severity": "MODERATE",
+          "visibility_meters": 250.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:16:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Ample 44m margin stays SAFE/WATCH despite moderate fog widening."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-035",
+      "title": "Moderate Fog Plus Worsening Delay",
+      "category": "fresh_moderate_fog",
+      "description": "Fresh MODERATE winter fog observation on DEL-CNB-LKO widens ETA uncertainty.",
+      "journey": {
+        "journey_id": "JRN-035",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:40:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 135,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 8.0,
+        "final_delay_minutes": 22.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-MOD-35",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "ALJN-CNB",
+          "observed_at": "2026-12-18T11:10:00Z",
+          "severity": "MODERATE",
+          "visibility_meters": 250.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:49:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Fog amplifies early warning before delay exceeds departure."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-036",
+      "title": "Moderate Fog With Late Stabilization",
+      "category": "fresh_moderate_fog",
+      "description": "Fresh MODERATE winter fog observation on DEL-CNB-LKO widens ETA uncertainty.",
+      "journey": {
+        "journey_id": "JRN-036",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:40:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 136,
+        "pattern": "RECOVERING",
+        "initial_delay_minutes": 12.0,
+        "final_delay_minutes": 8.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-MOD-36",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "ALJN-CNB",
+          "observed_at": "2026-12-18T11:10:00Z",
+          "severity": "MODERATE",
+          "visibility_meters": 250.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:33:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Delay +8m leaves 27m margin; recovers safely."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-037",
+      "title": "Dense Fog Across Tundla-Kanpur Widens Variance",
+      "category": "fresh_dense_fog",
+      "description": "Fresh DENSE winter fog observation on DEL-CNB-LKO widens ETA uncertainty without adding fixed delay.",
+      "journey": {
+        "journey_id": "JRN-037",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:45:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 137,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 7.0,
+        "final_delay_minutes": 15.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-DENSE-37",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T11:15:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 70.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:49:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": true,
+        "notes": "Dense fog widens sigma; train slips to +19m and misses connection."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-038",
+      "title": "Dense Fog on Tight Connection Barely Holds",
+      "category": "fresh_dense_fog",
+      "description": "Fresh DENSE winter fog observation on DEL-CNB-LKO widens ETA uncertainty without adding fixed delay.",
+      "journey": {
+        "journey_id": "JRN-038",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:45:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 138,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 8.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-DENSE-38",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T11:15:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 70.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:38:00Z",
+        "actual_transfer_minutes": 12.0,
+        "connection_missed": false,
+        "notes": "Honest uncertainty warning in dense fog; actual arrival holds at +8m."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-039",
+      "title": "Dense Fog Plus Severe Delay",
+      "category": "fresh_dense_fog",
+      "description": "Fresh DENSE winter fog observation on DEL-CNB-LKO widens ETA uncertainty without adding fixed delay.",
+      "journey": {
+        "journey_id": "JRN-039",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:45:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 139,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 12.0,
+        "final_delay_minutes": 32.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-DENSE-39",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T11:15:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 70.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T12:00:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "CRITICAL alert issued ahead of decision deadline."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-040",
+      "title": "Dense Fog With 50m Cushion Stays Controlled",
+      "category": "fresh_dense_fog",
+      "description": "Fresh DENSE winter fog observation on DEL-CNB-LKO widens ETA uncertainty without adding fixed delay.",
+      "journey": {
+        "journey_id": "JRN-040",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:05:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:45:00Z",
+        "simulation_end": "2026-12-18T11:45:00Z",
+        "update_interval_minutes": 10,
+        "seed": 140,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 4.0,
+        "final_delay_minutes": 5.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-DENSE-40",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T11:15:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 70.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:10:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Even dense fog does not trigger false WARNING when 50m margin remains."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-041",
+      "title": "Morning Dense Fog Now Stale (>2h Old)",
+      "category": "stale_fog",
+      "description": "Fog observation is older than fog_max_age_minutes and must be ignored.",
+      "journey": {
+        "journey_id": "JRN-041",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 141,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 4.0,
+        "final_delay_minutes": 4.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-STALE-41",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T08:30:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 50.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:24:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Stale fog from 08:30 must not widen 11:00+ uncertainty."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-042",
+      "title": "Stale Fog With Moderate Steady Delay",
+      "category": "stale_fog",
+      "description": "Fog observation is older than fog_max_age_minutes and must be ignored.",
+      "journey": {
+        "journey_id": "JRN-042",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 142,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 12.0,
+        "final_delay_minutes": 12.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-STALE-42",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T08:30:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 50.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:27:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Baseline A false-alerts (>10m); Fog Mode ignores stale fog and stays SAFE."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-043",
+      "title": "Stale Fog On Tight Connection Still Caught By Margin",
+      "category": "stale_fog",
+      "description": "Fog observation is older than fog_max_age_minutes and must be ignored.",
+      "journey": {
+        "journey_id": "JRN-043",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:38:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 143,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 9.0,
+        "final_delay_minutes": 9.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-STALE-43",
+          "route_id": "DEL-CNB-LKO",
+          "section_id": "TDL-CNB",
+          "observed_at": "2026-12-18T08:30:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 50.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:47:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "Tight 13m margin caught without stale fog inflation."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-044",
+      "title": "Dense Fog on Agra-Jhansi Does Not Affect Delhi-Kanpur",
+      "category": "unrelated_route_fog",
+      "description": "Fresh DENSE fog exists only on unrelated corridor AGC-JHS-BPL.",
+      "journey": {
+        "journey_id": "JRN-044",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:20:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 144,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 3.0,
+        "final_delay_minutes": 3.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-OTHER-44",
+          "route_id": "AGC-JHS-BPL",
+          "section_id": "AGC-JHS",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 45.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:23:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": false,
+        "notes": "Unrelated route AGC-JHS-BPL fog is ignored."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-045",
+      "title": "Unrelated Dense Fog With 12m Delay Ample Margin",
+      "category": "unrelated_route_fog",
+      "description": "Fresh DENSE fog exists only on unrelated corridor AGC-JHS-BPL.",
+      "journey": {
+        "journey_id": "JRN-045",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 145,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 12.0,
+        "final_delay_minutes": 12.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-OTHER-45",
+          "route_id": "AGC-JHS-BPL",
+          "section_id": "AGC-JHS",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 45.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:22:00Z",
+        "actual_transfer_minutes": 15.0,
+        "connection_missed": false,
+        "notes": "Baseline A false-alerts; Fog Mode ignores unrelated fog and stays SAFE."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-046",
+      "title": "Unrelated Dense Fog Plus Worsening Local Delay",
+      "category": "unrelated_route_fog",
+      "description": "Fresh DENSE fog exists only on unrelated corridor AGC-JHS-BPL.",
+      "journey": {
+        "journey_id": "JRN-046",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:25:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 20.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:30:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 146,
+        "pattern": "WORSENING",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 22.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.0,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [
+        {
+          "observation_id": "FOG-OTHER-46",
+          "route_id": "AGC-JHS-BPL",
+          "section_id": "AGC-JHS",
+          "observed_at": "2026-12-18T11:00:00Z",
+          "severity": "DENSE",
+          "visibility_meters": 45.0,
+          "simulated": true
+        }
+      ],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:47:00Z",
+        "actual_transfer_minutes": 14.0,
+        "connection_missed": true,
+        "notes": "Worsening delay triggers alert solely from local margin risk."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-047",
+      "title": "Wide Kanpur Platform Transfer (12-30m) Raises Risk",
+      "category": "variable_transfer_and_fluctuation",
+      "description": "Tests variable platform transfer [12-30m] and STABLE ETA pattern.",
+      "journey": {
+        "journey_id": "JRN-047",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12004",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:30:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 12.0,
+        "max_transfer_minutes": 30.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:15:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 147,
+        "pattern": "STABLE",
+        "initial_delay_minutes": 4.0,
+        "final_delay_minutes": 4.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 0.3,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:35:00Z",
+        "actual_transfer_minutes": 27.0,
+        "connection_missed": true,
+        "notes": "Only +5m train delay, yet 27m cross-concourse transfer misses 12:00!"
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-048",
+      "title": "Fluctuating ETA Near 10m Delay With Comfortable Margin",
+      "category": "variable_transfer_and_fluctuation",
+      "description": "Tests variable platform transfer [10-18m] and FLUCTUATING ETA pattern.",
+      "journey": {
+        "journey_id": "JRN-048",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12420",
+        "connecting_train_id": "SIM-14101",
+        "scheduled_arrival": "2026-12-18T11:15:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 18.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:15:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 148,
+        "pattern": "FLUCTUATING",
+        "initial_delay_minutes": 8.0,
+        "final_delay_minutes": 13.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 1.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:24:00Z",
+        "actual_transfer_minutes": 13.0,
+        "connection_missed": false,
+        "notes": "Baseline A oscillates across 10m threshold producing duplicate alerts; Fog Mode stays calm."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-049",
+      "title": "Fluctuating ETA Under Tight Transfer Misses Link",
+      "category": "variable_transfer_and_fluctuation",
+      "description": "Tests variable platform transfer [12-24m] and FLUCTUATING ETA pattern.",
+      "journey": {
+        "journey_id": "JRN-049",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-22418",
+        "connecting_train_id": "SIM-12180",
+        "scheduled_arrival": "2026-12-18T11:35:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 12.0,
+        "max_transfer_minutes": 24.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:15:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 149,
+        "pattern": "FLUCTUATING",
+        "initial_delay_minutes": 10.0,
+        "final_delay_minutes": 18.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 1.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:51:00Z",
+        "actual_transfer_minutes": 16.0,
+        "connection_missed": true,
+        "notes": "Hysteresis prevents oscillation while catching missed connection."
+      },
+      "simulated": true
+    },
+    {
+      "scenario_id": "SCN-050",
+      "title": "Wide Transfer Bounds With Adequate Margin Holds",
+      "category": "variable_transfer_and_fluctuation",
+      "description": "Tests variable platform transfer [10-28m] and FLUCTUATING ETA pattern.",
+      "journey": {
+        "journey_id": "JRN-050",
+        "route_id": "DEL-CNB-LKO",
+        "incoming_train_id": "SIM-12556",
+        "connecting_train_id": "SIM-15068",
+        "scheduled_arrival": "2026-12-18T11:10:00Z",
+        "connecting_departure": "2026-12-18T12:00:00Z",
+        "min_transfer_minutes": 10.0,
+        "max_transfer_minutes": 28.0,
+        "safety_buffer_minutes": 5.0,
+        "passenger_action_minutes": 30.0,
+        "simulated": true
+      },
+      "simulation": {
+        "simulation_start": "2026-12-18T10:15:00Z",
+        "simulation_end": "2026-12-18T11:35:00Z",
+        "update_interval_minutes": 10,
+        "seed": 150,
+        "pattern": "FLUCTUATING",
+        "initial_delay_minutes": 6.0,
+        "final_delay_minutes": 8.0,
+        "onset_minutes_after_start": 40.0,
+        "noise_std_minutes": 1.5,
+        "feed_cutoff_minutes_after_start": null
+      },
+      "fog_observation_ids": [],
+      "fog_observations": [],
+      "ground_truth": {
+        "actual_arrival": "2026-12-18T11:17:00Z",
+        "actual_transfer_minutes": 22.0,
+        "connection_missed": false,
+        "notes": "Arrives 11:17, 22m transfer -> 11:39 <= 12:00."
+      },
+      "simulated": true
+    }
+  ]
+}
