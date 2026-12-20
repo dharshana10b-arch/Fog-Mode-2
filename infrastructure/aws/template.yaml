@@ -90,7 +90,6 @@ Resources:
             - GET
             - POST
             - DELETE
-            - OPTIONS
           AllowHeaders:
             - Content-Type
             - Authorization

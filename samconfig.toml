@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "fogmode"
+resolve_s3 = true
+s3_prefix = "fogmode"
+region = "ap-south-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "AllowedOrigins=\"http://localhost:5173,http://127.0.0.1:5173\" CorsOriginsString=\"http://localhost:5173,http://127.0.0.1:5173\" TableName=\"fogmode-journeys\""
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-south-1"
