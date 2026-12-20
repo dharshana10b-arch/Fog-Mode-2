@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Check, TrainFront } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { pixelButton } from "@/components/site/pixelButton";
 import {
@@ -10,6 +10,14 @@ import {
   type CustomJourneyInput,
 } from "@/services/connectionEstimate";
 import { saveJourneyToHistory } from "@/services/journeyHistory";
+import {
+  extractStationCode,
+  fetchStationSuggestions,
+  fetchTrainDetails,
+  getTrainAutofillTimes,
+  type StationOption,
+} from "@/services/railNetwork";
+import type { TrainLookupResponse } from "@/services/schemas";
 import type { SavedJourney } from "@/types/fogmode";
 
 const FIELD =
@@ -22,16 +30,111 @@ const STEPS = [
   { id: 3, title: "Times" },
 ] as const;
 
-const STATION_HINTS = [
-  { code: "NDLS", label: "NDLS — New Delhi" },
-  { code: "CNB", label: "CNB — Kanpur Central" },
-  { code: "LKO", label: "LKO — Lucknow Charbagh" },
-  { code: "PRYJ", label: "PRYJ — Prayagraj" },
-  { code: "GKP", label: "GKP — Gorakhpur" },
-  { code: "GZB", label: "GZB — Ghaziabad" },
-  { code: "ALJN", label: "ALJN — Aligarh" },
-  { code: "TDL", label: "TDL — Tundla" },
-] as const;
+function StationAutocomplete({
+  label,
+  value,
+  onChange,
+  placeholder,
+  required,
+}: {
+  label: string;
+  value: string;
+  onChange: (code: string) => void;
+  placeholder: string;
+  required?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [suggestions, setSuggestions] = useState<StationOption[]>([]);
+  const [query, setQuery] = useState(value);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const justSelectedRef = useRef(false);
+
+  useEffect(() => {
+    setQuery(value);
+  }, [value]);
+
+  useEffect(() => {
+    if (justSelectedRef.current) {
+      justSelectedRef.current = false;
+      return;
+    }
+    if (!open || query.trim().length < 1) {
+      setSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    timerRef.current = setTimeout(() => {
+      void fetchStationSuggestions(query.trim(), 8).then((items) => {
+        if (cancelled) return;
+        setSuggestions(items);
+      });
+    }, 180);
+    return () => {
+      cancelled = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [query, open]);
+
+  return (
+    <div className="relative flex min-w-0 flex-col gap-1">
+      <label className={LABEL}>
+        {label}
+        <input
+          type="text"
+          role="combobox"
+          aria-expanded={open && suggestions.length > 0}
+          aria-autocomplete="list"
+          autoComplete="off"
+          required={required}
+          value={query}
+          onFocus={() => setOpen(true)}
+          onBlur={() => {
+            setTimeout(() => setOpen(false), 120);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+            }
+          }}
+          onChange={(event) => {
+            const next = event.target.value.toUpperCase();
+            setQuery(next);
+            onChange(next);
+            setOpen(true);
+          }}
+          placeholder={placeholder}
+          className={`${FIELD} font-num uppercase`}
+        />
+      </label>
+      {open && suggestions.length > 0 && (
+        <ul
+          role="listbox"
+          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-y-auto rounded-xl border-2 border-border bg-card shadow-lg"
+        >
+          {suggestions.map((station) => (
+            <li key={station.code} role="option" aria-selected={station.code === value}>
+              <button
+                type="button"
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  justSelectedRef.current = true;
+                  setQuery(station.code);
+                  onChange(station.code);
+                  setSuggestions([]);
+                  setOpen(false);
+                }}
+                className="flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-muted"
+              >
+                <span className="shrink-0 font-num font-bold text-foreground">{station.code}</span>
+                <span className="truncate text-xs text-muted-foreground">{station.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 /**
  * 3-step passenger journey entry form:
@@ -61,9 +164,83 @@ export function AddJourneyForm({
 
   const [scheduledArrival, setScheduledArrival] = useState("11:15");
   const [connectingDeparture, setConnectingDeparture] = useState("12:00");
+  const [connectingArrival, setConnectingArrival] = useState<string | null>(null);
   const [minTransfer, setMinTransfer] = useState("20");
   const [expectedDelay, setExpectedDelay] = useState("0");
+  const [firstTrainNotice, setFirstTrainNotice] = useState("");
+  const [connectingTrainNotice, setConnectingTrainNotice] = useState("");
   const [error, setError] = useState("");
+
+  const lastFirstLookupRef = useRef("");
+  const lastConnectingLookupRef = useRef("");
+
+  const applyTrainLookup = (
+    slot: "first" | "connecting",
+    train: TrainLookupResponse,
+    targetInterchange: string,
+    targetDestination: string,
+  ) => {
+    const info = getTrainAutofillTimes(train, {
+      interchange: targetInterchange,
+      destination: targetDestination,
+    });
+    if (slot === "first") {
+      if (info.name) setFirstTrainName(info.name);
+      if (info.interchangeArrival) {
+        setScheduledArrival(info.interchangeArrival);
+        setFirstTrainNotice(`Filled name & ${info.interchangeArrival} arrival from timetable`);
+      } else {
+        setFirstTrainNotice("Filled train name from timetable");
+      }
+      return;
+    }
+    if (info.name) setConnectingTrainName(info.name);
+    if (info.interchangeDeparture) {
+      setConnectingDeparture(info.interchangeDeparture);
+      setConnectingTrainNotice(
+        `Filled name & ${info.interchangeDeparture} departure from timetable`,
+      );
+    } else {
+      setConnectingTrainNotice("Filled train name from timetable");
+    }
+    if (info.destinationArrival) {
+      setConnectingArrival(info.destinationArrival);
+    }
+  };
+
+  useEffect(() => {
+    const num = firstTrainNumber.trim();
+    if (num.length < 4 || num === lastFirstLookupRef.current) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void fetchTrainDetails(num).then((train) => {
+        if (cancelled || !train) return;
+        lastFirstLookupRef.current = num;
+        applyTrainLookup("first", train, interchange, destination);
+      });
+    }, 350);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [firstTrainNumber, interchange, destination]);
+
+  useEffect(() => {
+    const num = connectingTrainNumber.trim();
+    if (num.length < 4 || num === lastConnectingLookupRef.current) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void fetchTrainDetails(num).then((train) => {
+        if (cancelled || !train) return;
+        lastConnectingLookupRef.current = num;
+        applyTrainLookup("connecting", train, interchange, destination);
+      });
+    }, 350);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [connectingTrainNumber, interchange, destination]);
 
   const nextStep = () => {
     setError("");
@@ -112,9 +289,9 @@ export function AddJourneyForm({
     }
 
     setError("");
-    const normOrigin = origin.trim().toUpperCase();
-    const normInterchange = interchange.trim().toUpperCase();
-    const normDestination = destination.trim().toUpperCase();
+    const normOrigin = extractStationCode(origin);
+    const normInterchange = extractStationCode(interchange);
+    const normDestination = extractStationCode(destination);
     const input: CustomJourneyInput = {
       label: label.trim() || `${normOrigin} to ${normDestination}`,
       origin: normOrigin,
@@ -126,6 +303,7 @@ export function AddJourneyForm({
       connectingTrainName: connectingTrainName.trim(),
       scheduledArrival: scheduledArrival.trim(),
       connectingDeparture: connectingDeparture.trim(),
+      ...(connectingArrival ? { connectingArrival } : {}),
       minTransferMinutes: Math.round(minTransferNum),
       expectedDelayMinutes: delayNum === null ? null : Math.round(delayNum),
     };
@@ -143,6 +321,7 @@ export function AddJourneyForm({
         connectingTrainName: input.connectingTrainName,
         scheduledArrival: input.scheduledArrival,
         connectingDeparture: input.connectingDeparture,
+        ...(connectingArrival ? { connectingArrival } : {}),
         minTransferMinutes: input.minTransferMinutes,
         expectedDelayMinutes: input.expectedDelayMinutes ?? null,
       },
@@ -220,47 +399,31 @@ export function AddJourneyForm({
             />
           </label>
           <div className="grid gap-4 sm:grid-cols-3">
-            <label className={LABEL}>
-              Start station
-              <input
-                list="fogmode-station-list"
-                required
-                value={origin}
-                onChange={(event) => setOrigin(event.target.value.toUpperCase())}
-                placeholder="NDLS"
-                className={`${FIELD} font-num uppercase`}
-              />
-            </label>
-            <label className={LABEL}>
-              Change station
-              <input
-                list="fogmode-station-list"
-                required
-                value={interchange}
-                onChange={(event) => setInterchange(event.target.value.toUpperCase())}
-                placeholder="CNB"
-                className={`${FIELD} font-num uppercase`}
-              />
-            </label>
-            <label className={LABEL}>
-              Destination
-              <input
-                list="fogmode-station-list"
-                required
-                value={destination}
-                onChange={(event) => setDestination(event.target.value.toUpperCase())}
-                placeholder="LKO"
-                className={`${FIELD} font-num uppercase`}
-              />
-            </label>
+            <StationAutocomplete
+              label="Start station"
+              required
+              value={origin}
+              onChange={setOrigin}
+              placeholder="MAS"
+            />
+            <StationAutocomplete
+              label="Change station"
+              required
+              value={interchange}
+              onChange={setInterchange}
+              placeholder="BZA"
+            />
+            <StationAutocomplete
+              label="Destination"
+              required
+              value={destination}
+              onChange={setDestination}
+              placeholder="NDLS"
+            />
           </div>
-          <datalist id="fogmode-station-list">
-            {STATION_HINTS.map((s) => (
-              <option key={s.code} value={s.code}>
-                {s.label}
-              </option>
-            ))}
-          </datalist>
+          <p className="text-xs text-muted-foreground">
+            Type a station code or name to pick from the timetable, or enter any code manually.
+          </p>
         </div>
       )}
 
@@ -273,8 +436,22 @@ export function AddJourneyForm({
               <input
                 required
                 value={firstTrainNumber}
-                onChange={(event) => setFirstTrainNumber(event.target.value)}
-                placeholder="12004"
+                onChange={(event) => {
+                  lastFirstLookupRef.current = "";
+                  setFirstTrainNotice("");
+                  setFirstTrainNumber(event.target.value);
+                }}
+                onBlur={() => {
+                  const num = firstTrainNumber.trim();
+                  if (num.length >= 3 && num !== lastFirstLookupRef.current) {
+                    void fetchTrainDetails(num).then((train) => {
+                      if (!train) return;
+                      lastFirstLookupRef.current = num;
+                      applyTrainLookup("first", train, interchange, destination);
+                    });
+                  }
+                }}
+                placeholder="12615"
                 className={`${FIELD} font-num`}
               />
             </label>
@@ -284,10 +461,13 @@ export function AddJourneyForm({
                 required
                 value={firstTrainName}
                 onChange={(event) => setFirstTrainName(event.target.value)}
-                placeholder="Swarna Shatabdi"
+                placeholder="Grand Trunk Express"
                 className={FIELD}
               />
             </label>
+            {firstTrainNotice && (
+              <p className="font-num text-xs text-muted-foreground">{firstTrainNotice}</p>
+            )}
           </fieldset>
 
           <fieldset className="flex flex-col gap-3 rounded-xl border border-border bg-muted/30 p-4">
@@ -297,8 +477,23 @@ export function AddJourneyForm({
               <input
                 required
                 value={connectingTrainNumber}
-                onChange={(event) => setConnectingTrainNumber(event.target.value)}
-                placeholder="12180"
+                onChange={(event) => {
+                  lastConnectingLookupRef.current = "";
+                  setConnectingTrainNotice("");
+                  setConnectingArrival(null);
+                  setConnectingTrainNumber(event.target.value);
+                }}
+                onBlur={() => {
+                  const num = connectingTrainNumber.trim();
+                  if (num.length >= 3 && num !== lastConnectingLookupRef.current) {
+                    void fetchTrainDetails(num).then((train) => {
+                      if (!train) return;
+                      lastConnectingLookupRef.current = num;
+                      applyTrainLookup("connecting", train, interchange, destination);
+                    });
+                  }
+                }}
+                placeholder="12621"
                 className={`${FIELD} font-num`}
               />
             </label>
@@ -308,10 +503,13 @@ export function AddJourneyForm({
                 required
                 value={connectingTrainName}
                 onChange={(event) => setConnectingTrainName(event.target.value)}
-                placeholder="Kanpur–Lucknow Intercity"
+                placeholder="Tamil Nadu Express"
                 className={FIELD}
               />
             </label>
+            {connectingTrainNotice && (
+              <p className="font-num text-xs text-muted-foreground">{connectingTrainNotice}</p>
+            )}
           </fieldset>
         </div>
       )}

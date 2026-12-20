@@ -4,17 +4,24 @@ import { ApiError, request } from "./http";
 import {
   evaluationRunResponse,
   healthResponse,
+  networkRecoveryResponse,
   recoveryOptionsResponse,
   scenariosResponse,
   simulationRunResponse,
+  stationsResponse,
+  trainLookupResponse,
   type EvaluationRunRequest,
   type EvaluationRunResponse,
   type HealthResponse,
+  type NetworkRecoveryRequest,
+  type NetworkRecoveryResponse,
   type RecoveryOptionsRequest,
   type RecoveryOptionsResponse,
   type ScenariosResponse,
   type SimulationRunRequest,
   type SimulationRunResponse,
+  type StationsResponse,
+  type TrainLookupResponse,
 } from "./schemas";
 
 /**
@@ -102,6 +109,26 @@ export const fogmodeApi = {
       recoveryOptionsResponse,
       await request("/recovery/options", { method: "POST", body }),
       "recovery answer",
+    ),
+  searchStations: async (q: string, limit = 10): Promise<StationsResponse> => {
+    const params = new URLSearchParams({ q, limit: String(limit) });
+    return validate(
+      stationsResponse,
+      await request(`/stations?${params.toString()}`, { method: "GET" }),
+      "station list",
+    );
+  },
+  getTrain: async (number: string): Promise<TrainLookupResponse> =>
+    validate(
+      trainLookupResponse,
+      await request(`/trains/${encodeURIComponent(number.trim())}`, { method: "GET" }),
+      "train timetable",
+    ),
+  getNetworkRecovery: async (body: NetworkRecoveryRequest): Promise<NetworkRecoveryResponse> =>
+    validate(
+      networkRecoveryResponse,
+      await request("/recovery/network", { method: "POST", body }),
+      "timetable alternatives",
     ),
   listJourneys: async (headers?: Record<string, string>) =>
     request("/journeys", { method: "GET", ...(headers ? { headers } : {}) }),

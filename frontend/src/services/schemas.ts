@@ -252,6 +252,72 @@ export const recoveryOptionsResponse = z.object({
   simulated,
 });
 
+/* GET /stations */
+export const stationSummary = z.object({
+  code: z.string(),
+  name: z.string(),
+  lat: z.number().nullable().optional(),
+  lon: z.number().nullable().optional(),
+});
+export const stationsResponse = z.array(stationSummary);
+
+/* GET /trains/{number} */
+export const trainStop = z.object({
+  station_code: z.string(),
+  station_name: z.string(),
+  arrival: z.string().nullable(),
+  departure: z.string().nullable(),
+  arrival_minutes: z.number().nullable(),
+  departure_minutes: z.number().nullable(),
+  day_offset: z.number(),
+});
+export const trainLookupResponse = z.object({
+  number: z.string(),
+  name: z.string(),
+  type: z.string(),
+  stops: z.array(trainStop),
+});
+
+/* POST /recovery/network */
+export const networkLeg = z.object({
+  train_number: z.string(),
+  train_name: z.string(),
+  train_type: z.string().optional().default(""),
+  from_station: z.string(),
+  from_station_name: z.string().optional(),
+  to_station: z.string(),
+  to_station_name: z.string().optional(),
+  departure: z.string(),
+  arrival: z.string(),
+  departure_day_offset: z.number().int().default(0),
+  arrival_day_offset: z.number().int().default(0),
+  duration_minutes: z.number(),
+});
+
+export const networkRecoveryOption = z.object({
+  legs: z.array(networkLeg).min(1),
+  stops_change: z.string().nullable(),
+  stops_change_name: z.string().nullable().optional(),
+  transfer_minutes: z.number(),
+  total_duration_minutes: z.number(),
+  elapsed_from_earliest_minutes: z.number().optional(),
+  arrival: z.string(),
+  arrival_day_offset: z.number().int().default(0),
+  later_than_planned_minutes: z.number().nullable().optional(),
+  reservation_status: z.enum(RESERVATION_STATUSES),
+  note: z.string(),
+});
+
+export const networkRecoveryResponse = z.object({
+  from_station: z.string(),
+  to_station: z.string(),
+  earliest_departure: z.string(),
+  planned_arrival: z.string().nullable().optional(),
+  count: z.number().int(),
+  options: z.array(networkRecoveryOption),
+  source: z.string().optional(),
+});
+
 /* Response types */
 export type HealthResponse = z.infer<typeof healthResponse>;
 export type ScenarioSummary = z.infer<typeof scenarioSummary>;
@@ -260,6 +326,13 @@ export type AlertEvaluationResult = z.infer<typeof alertEvaluation>;
 export type SimulationRunResponse = z.infer<typeof simulationRunResponse>;
 export type ApproachMetrics = z.infer<typeof approachMetrics>;
 export type ScenarioApproachOutcome = z.infer<typeof approachOutcome>;
+export type StationSummary = z.infer<typeof stationSummary>;
+export type StationsResponse = z.infer<typeof stationsResponse>;
+export type TrainStop = z.infer<typeof trainStop>;
+export type TrainLookupResponse = z.infer<typeof trainLookupResponse>;
+export type NetworkLeg = z.infer<typeof networkLeg>;
+export type NetworkRecoveryOption = z.infer<typeof networkRecoveryOption>;
+export type NetworkRecoveryResponse = z.infer<typeof networkRecoveryResponse>;
 export type EvaluationRunResponse = z.infer<typeof evaluationRunResponse>;
 export type AlternativeTrainService = z.infer<typeof alternativeTrain>;
 export type RecoveryOptionsResponse = z.infer<typeof recoveryOptionsResponse>;
@@ -321,4 +394,12 @@ export interface RecoveryOptionsRequest {
   min_transfer_minutes?: number;
   alert_state?: AlertState;
   miss_probability?: number;
+}
+
+export interface NetworkRecoveryRequest {
+  from_station: string;
+  to_station: string;
+  earliest_departure: string;
+  planned_arrival?: string | null;
+  max_results?: number;
 }

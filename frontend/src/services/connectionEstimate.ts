@@ -13,6 +13,8 @@ export interface CustomJourneyInput {
   scheduledArrival: string;
   /** Wall-clock time "HH:MM" */
   connectingDeparture: string;
+  /** Optional scheduled arrival of connecting train at destination ("HH:MM"). */
+  connectingArrival?: string | null;
   /** Minimum minutes required to change trains (default 20). */
   minTransferMinutes: number;
   /** Optional entered delay in minutes (0 if on time, null if unknown). */
@@ -266,6 +268,8 @@ export function buildCustomJourneySnapshot(input: CustomJourneyInput): JourneySn
       scheduledArrival: input.scheduledArrival.trim(),
       estimatedArrival: est.expectedArrival,
       connectingDeparture: input.connectingDeparture.trim(),
+      ...(input.connectingArrival ? { connectingArrival: input.connectingArrival.trim() } : {}),
+      connectingTrainNumber: input.connectingTrainNumber.trim(),
       platform: null,
     },
     eta: {

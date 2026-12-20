@@ -8,6 +8,7 @@ import { DecisionDeadline } from "@/components/dashboard/DecisionDeadline";
 import { EtaMonitoring } from "@/components/dashboard/EtaMonitoring";
 import { FogIntelligence } from "@/components/dashboard/FogIntelligence";
 import { JourneyHistoryPanel } from "@/components/dashboard/JourneyHistoryPanel";
+import { NetworkRecoverySection } from "@/components/dashboard/NetworkRecoverySection";
 import { RecoveryOptions } from "@/components/dashboard/RecoveryOptions";
 import { RISK_TONE, toneStyle } from "@/components/dashboard/tones";
 import { pixelButton } from "@/components/site/pixelButton";
@@ -273,17 +274,26 @@ function JourneyDisplay({
         </ul>
       </section>
 
-      {needsAction ? (
+      {isDemo ? (
         <RecoveryOptions snapshot={snapshot} passenger missedOrSevere={missedOrSevere} />
       ) : (
-        <details className="pixel-panel p-4">
-          <summary className="min-h-11 flex items-center cursor-pointer font-pixel text-lg text-foreground">
-            Backup trains, just in case
-          </summary>
-          <div className="mt-4">
-            <RecoveryOptions snapshot={snapshot} passenger missedOrSevere={missedOrSevere} />
-          </div>
-        </details>
+        <NetworkRecoverySection
+          fromStation={j.connectingStation}
+          toStation={j.destination}
+          earliestDeparture={
+            missedOrSevere ? (j.estimatedArrival ?? j.scheduledArrival) : j.connectingDeparture
+          }
+          plannedArrival={j.connectingArrival ?? null}
+          excludeTrainNumber={j.connectingTrainNumber ?? null}
+          missedOrSevere={missedOrSevere}
+          {...(snapshot.recovery.length > 0 || snapshot.recoveryQuery
+            ? {
+                fallback: (
+                  <RecoveryOptions snapshot={snapshot} passenger missedOrSevere={missedOrSevere} />
+                ),
+              }
+            : {})}
+        />
       )}
 
       <details className="pixel-panel p-4">

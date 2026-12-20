@@ -72,6 +72,10 @@ export interface JourneySnapshot {
     /** Null while the backend has no ETA update to go on. */
     estimatedArrival: string | null;
     connectingDeparture: string;
+    /** Optional scheduled arrival of the connecting train at the final destination ("HH:MM"). */
+    connectingArrival?: string | null;
+    /** Optional bare train number of the connecting train (e.g. "12621"). */
+    connectingTrainNumber?: string | null;
     platform: string | null;
   };
   eta: {
@@ -220,6 +224,7 @@ export interface SavedCustomJourney {
   connectingTrainName: string;
   scheduledArrival: string;
   connectingDeparture: string;
+  connectingArrival?: string | null;
   minTransferMinutes: number;
   expectedDelayMinutes?: number | null;
 }
