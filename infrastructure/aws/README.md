@@ -16,15 +16,16 @@ This deploys:
 
 ## 1. Bundle `data/` and build (no Docker)
 
-Because `data/` lives at the repository root, copy it into `backend/data` before `sam build` (it is safe to remove afterwards or keep `.gitignore`d):
+Because `data/` lives at the repository root, copy its runtime files into `backend/data` before `sam build`, **excluding** the raw `railways_src/` source folder (~99 MB). Only the compact `rail_index.json.gz` (4.01 MB) and demo JSON files are needed (4.10 MB total, well under Lambda's 50 MB direct-upload limit):
 
 ```powershell
 Set-Location C:\Users\dhars\OneDrive\Documents\Fog-Mode-2
-Copy-Item -Recurse -Force .\data .\backend\data
+New-Item -ItemType Directory -Force -Path .\backend\data | Out-Null
+Get-ChildItem .\data -Exclude railways_src | Copy-Item -Destination .\backend\data -Recurse -Force
 sam build --template-file .\infrastructure\aws\template.yaml
 ```
 
-*(Note: `backend/data/` is already in `.gitignore` so bundled copies are not committed.)*
+*(Note: `backend/data/` is already in `.gitignore` so bundled copies are not committed. Lambda stays at `1024 MB` memory: cold-loading `rail_index.json.gz` uses ~138 MB current / ~151 MB peak Python RAM in ~2.1 s.)*
 
 ## 2. Deploy (guided, region `ap-south-1`, stack `fogmode`)
 
