@@ -1,5 +1,5 @@
-import { Clock, Compass, Loader2, PlusCircle, TrainFront, UserRound } from "lucide-react";
-import { useState } from "react";
+import { Clock, Compass, Loader2, LogOut, PlusCircle, TrainFront, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { AddJourneyForm } from "@/components/dashboard/AddJourneyForm";
 import { AlertTimeline } from "@/components/dashboard/AlertTimeline";
@@ -13,8 +13,13 @@ import { RISK_TONE, toneStyle } from "@/components/dashboard/tones";
 import { pixelButton } from "@/components/site/pixelButton";
 import { SimulatedBadge } from "@/components/site/SimulatedBadge";
 import { useJourneyFeed } from "@/hooks/useJourneyFeed";
+import { cognitoSignOut, restoreCognitoSession, useAuthState } from "@/services/cognitoAuth";
 import { buildCustomJourneySnapshot, type CustomJourneyInput } from "@/services/connectionEstimate";
-import { setLocalDisplayName, useLocalDisplayName } from "@/services/journeyHistory";
+import {
+  setLocalDisplayName,
+  syncJourneysFromRemote,
+  useLocalDisplayName,
+} from "@/services/journeyHistory";
 import { MOCK_SNAPSHOTS } from "@/services/mock/mockJourney";
 import {
   RISK_LEVELS,
@@ -24,6 +29,7 @@ import {
   type SimulationRunInfo,
 } from "@/types/fogmode";
 
+import { AuthGate } from "./AuthGate";
 import { NEEDS_ACTION, VERDICT } from "./messages";
 
 const DEMO_CHIPS: { label: string; risk: RiskLevel }[] = [
@@ -403,9 +409,23 @@ type PassengerScreen = "welcome" | "add" | "demo" | "custom";
 
 /** Passenger screen: starts on welcome with NO network call until a journey is chosen. */
 export function PassengerView() {
+  const auth = useAuthState();
   const [screen, setScreen] = useState<PassengerScreen>("welcome");
   const [customSnapshot, setCustomSnapshot] = useState<JourneySnapshot | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!auth.configured) return;
+    void restoreCognitoSession().then(() => {
+      void syncJourneysFromRemote();
+    });
+  }, [auth.configured]);
+
+  useEffect(() => {
+    if (auth.email) {
+      void syncJourneysFromRemote();
+    }
+  }, [auth.email]);
 
   const openSavedJourney = (item: SavedJourney) => {
     if (item.custom) {
@@ -455,10 +475,43 @@ export function PassengerView() {
     );
   }
 
+  if (auth.configured && !auth.email && screen !== "demo") {
+    return (
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center justify-between gap-2">
+          <SimulatedBadge>Demo data</SimulatedBadge>
+        </div>
+        <AuthGate
+          onAuthenticated={() => {
+            void syncJourneysFromRemote();
+            setScreen("welcome");
+          }}
+          onTryDemo={() => setScreen("demo")}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-2">
         <SimulatedBadge>Demo data</SimulatedBadge>
+        {auth.configured && auth.email && (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="max-w-48 truncate font-medium text-foreground">{auth.email}</span>
+            <button
+              type="button"
+              onClick={() => {
+                cognitoSignOut();
+                setScreen("welcome");
+              }}
+              className="inline-flex min-h-11 items-center gap-1 rounded-full border-2 border-border px-3 text-xs text-foreground hover:border-link hover:text-link"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign out
+            </button>
+          </div>
+        )}
       </div>
 
       <section className="pixel-panel flex flex-col items-center gap-5 p-8 text-center sm:p-10">

@@ -25,6 +25,33 @@ Globals:
       - x86_64
 
 Resources:
+  CognitoUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: fogmode-users
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+          RequireUppercase: false
+
+  CognitoUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: fogmode-web
+      UserPoolId: !Ref CognitoUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_PASSWORD_AUTH
+
   JourneysTable:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -52,6 +79,9 @@ Resources:
           FOGMODE_TABLE: !Ref JourneysTable
           FOGMODE_DATA_DIR: /var/task/data
           CORS_ORIGINS: !Ref CorsOriginsString
+          COGNITO_USER_POOL_ID: !Ref CognitoUserPool
+          COGNITO_CLIENT_ID: !Ref CognitoUserPoolClient
+          COGNITO_REGION: !Ref AWS::Region
       FunctionUrlConfig:
         AuthType: NONE
         Cors:
@@ -85,3 +115,9 @@ Outputs:
   JourneysTableName:
     Description: DynamoDB table storing saved passenger journeys
     Value: !Ref JourneysTable
+  UserPoolId:
+    Description: Amazon Cognito User Pool ID
+    Value: !Ref CognitoUserPool
+  ClientId:
+    Description: Amazon Cognito User Pool Web Client ID (no secret)
+    Value: !Ref CognitoUserPoolClient
