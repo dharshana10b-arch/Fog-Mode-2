@@ -62,7 +62,7 @@ function SimulationPage() {
                 >
                   Journey monitor
                 </h2>
-                <DataModeSwitch />
+                {import.meta.env.DEV && <DataModeSwitch />}
               </div>
               <SimulationControls />
               <FogDashboard />

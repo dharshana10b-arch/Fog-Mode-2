@@ -84,34 +84,37 @@ export function BackendConsole() {
     setDraft(null);
   };
 
+  const isDev = import.meta.env.DEV;
   return (
     <div className="flex flex-col gap-4">
-      <form
-        onSubmit={save}
-        className="pixel-panel grid gap-3 p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
-      >
-        <label className="flex min-w-0 flex-col gap-1.5 text-sm text-muted-foreground">
-          <span className="flex flex-wrap items-center gap-2 font-pixel text-lg text-foreground">
-            <PlugZap className="h-4 w-4 text-link" aria-hidden="true" />
-            Backend address
-            <ConnectionStatus />
-          </span>
-          <input
-            type="url"
-            inputMode="url"
-            placeholder="http://127.0.0.1:8000"
-            value={draft ?? baseUrl}
-            onChange={(event) => setDraft(event.target.value)}
-            className="rounded-lg border-2 border-input bg-background px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-link"
-          />
-          <span className="text-xs text-muted-foreground">
-            Saved in this browser only. The default comes from VITE_FOGMODE_API_BASE_URL.
-          </span>
-        </label>
-        <button type="submit" className={pixelButton({ className: "py-2" })}>
-          Save address
-        </button>
-      </form>
+      {isDev && (
+        <form
+          onSubmit={save}
+          className="pixel-panel grid gap-3 p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+        >
+          <label className="flex min-w-0 flex-col gap-1.5 text-sm text-muted-foreground">
+            <span className="flex flex-wrap items-center gap-2 font-pixel text-lg text-foreground">
+              <PlugZap className="h-4 w-4 text-link" aria-hidden="true" />
+              Backend address
+              <ConnectionStatus />
+            </span>
+            <input
+              type="url"
+              inputMode="url"
+              placeholder="http://127.0.0.1:8000"
+              value={draft ?? baseUrl}
+              onChange={(event) => setDraft(event.target.value)}
+              className="rounded-lg border-2 border-input bg-background px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-link"
+            />
+            <span className="text-xs text-muted-foreground">
+              Saved in this browser only. The default comes from VITE_FOGMODE_API_BASE_URL.
+            </span>
+          </label>
+          <button type="submit" className={pixelButton({ className: "py-2" })}>
+            Save address
+          </button>
+        </form>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <SimulatedBadge>Simulation backend</SimulatedBadge>

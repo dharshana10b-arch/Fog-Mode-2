@@ -66,15 +66,12 @@ export function DashboardScene({ id }: { id: string }) {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link to="/journey" className={pixelButton({ variant: "cyan", className: "min-h-11" })}>
+            <Link
+              to="/journey"
+              className={pixelButton({ variant: "cyan", className: "min-h-11" })}
+            >
               Check your journey
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/simulation"
-              className={pixelButton({ variant: "ghost", className: "min-h-11 text-sm" })}
-            >
-              Open the Tech Lab
             </Link>
           </div>
         </div>

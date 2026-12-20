@@ -10,7 +10,6 @@ const LINKS = [
   { label: "Home", hash: "top" },
   { label: "My Journey", to: "/journey" },
   { label: "How It Works", hash: "how-it-works" },
-  { label: "Tech Lab", to: "/simulation" },
 ] as const;
 
 const linkClass =
@@ -101,7 +100,7 @@ export function SiteNav({ initialTone = "night" }: { initialTone?: "night" | "da
       </nav>
       <nav
         aria-label="Quick tabs"
-        className="glass pointer-events-auto fixed inset-x-3 bottom-3 z-50 grid grid-cols-3 gap-1 rounded-3xl p-1.5 lg:hidden"
+        className="glass pointer-events-auto fixed inset-x-3 bottom-3 z-50 grid grid-cols-2 gap-1 rounded-3xl p-1.5 lg:hidden"
       >
         <Link
           to="/"
@@ -118,13 +117,6 @@ export function SiteNav({ initialTone = "night" }: { initialTone?: "night" | "da
           activeProps={{ className: "bg-accent/20 text-link" }}
         >
           My Journey
-        </Link>
-        <Link
-          to="/simulation"
-          className="inline-flex min-h-11 items-center justify-center rounded-2xl py-2.5 text-center text-sm font-medium text-foreground"
-          activeProps={{ className: "bg-accent/20 text-link" }}
-        >
-          Tech Lab
         </Link>
       </nav>
     </header>

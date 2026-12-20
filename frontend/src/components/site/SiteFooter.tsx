@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { FogMark } from "./FogMark";
 
 export function SiteFooter() {
@@ -8,9 +10,17 @@ export function SiteFooter() {
           <FogMark className="h-8 w-8" />
           Fog Mode
         </div>
-        <p className="md:text-right">
-          Prototype using sample railway data. Live tracking is coming next.
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
+          <p className="md:text-right">
+            Prototype using sample railway data. Live tracking is coming next.
+          </p>
+          <Link
+            to="/simulation"
+            className="text-xs text-cream/70 underline decoration-cream/40 underline-offset-4 hover:text-cream"
+          >
+            For judges
+          </Link>
+        </div>
       </div>
     </footer>
   );
