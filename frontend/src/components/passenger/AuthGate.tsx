@@ -2,11 +2,7 @@ import { KeyRound, MailCheck, UserPlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { pixelButton } from "@/components/site/pixelButton";
-import {
-  cognitoConfirmSignUp,
-  cognitoSignIn,
-  cognitoSignUp,
-} from "@/services/cognitoAuth";
+import { cognitoConfirmSignUp, cognitoSignIn, cognitoSignUp } from "@/services/cognitoAuth";
 
 const FIELD =
   "w-full min-h-11 rounded-lg border-2 border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-link";
