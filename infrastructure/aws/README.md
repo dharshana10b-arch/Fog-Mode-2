@@ -1,0 +1,71 @@
+# Fog Mode — AWS Serverless Deployment (SAM)
+
+This deploys:
+- **AWS Lambda** (`python3.12`, 512 MB, 30 s) running FastAPI via **Mangum** (`app.lambda_handler.handler`)
+- **Lambda Function URL** with CORS controlled by `AllowedOrigins`
+- **Amazon DynamoDB** table `fogmode-journeys` (`PAY_PER_REQUEST`, PK `passengerId`, SK `journeyId`)
+- Least-privilege IAM policy scoped solely to the `fogmode-journeys` table ARN
+
+> Do **not** deploy with secrets committed to Git. All commands below are PowerShell.
+
+## Prerequisites
+- AWS CLI configured (`aws configure`)
+- AWS SAM CLI installed (`sam --version`)
+- Python 3.12 (for plain `sam build` without Docker)
+
+## 1. Bundle `data/` and build (no Docker)
+
+Because `data/` lives at the repository root, copy it into `backend/data` before `sam build` (it is safe to remove afterwards or keep `.gitignore`d):
+
+```powershell
+Set-Location C:\Users\dhars\OneDrive\Documents\Fog-Mode-2
+Copy-Item -Recurse -Force .\data .\backend\data
+sam build --template-file .\infrastructure\aws\template.yaml
+```
+
+*(Note: add `backend/data/` to `.gitignore` so bundled copies aren't committed.)*
+
+## 2. Deploy (guided, region `ap-south-1`, stack `fogmode`)
+
+```powershell
+sam deploy --guided --stack-name fogmode --region ap-south-1 --capabilities CAPABILITY_IAM
+```
+
+Accept defaults or pass your deployed frontend origin(s) for `AllowedOrigins` and `CorsOriginsString`.
+
+## 3. Find the deployed Function URL
+
+```powershell
+aws cloudformation describe-stacks `
+  --stack-name fogmode `
+  --region ap-south-1 `
+  --query "Stacks[0].Outputs[?OutputKey=='FunctionUrl'].OutputValue" `
+  --output text
+```
+
+Verify health:
+
+```powershell
+$url = (aws cloudformation describe-stacks --stack-name fogmode --region ap-south-1 --query "Stacks[0].Outputs[?OutputKey=='FunctionUrl'].OutputValue" --output text).TrimEnd('/')
+Invoke-RestMethod "$url/health"
+```
+
+## 4. Update CORS after frontend deployment
+
+```powershell
+sam deploy `
+  --stack-name fogmode `
+  --region ap-south-1 `
+  --capabilities CAPABILITY_IAM `
+  --parameter-overrides `
+    AllowedOrigins="https://your-frontend.example.com" `
+    CorsOriginsString="https://your-frontend.example.com"
+```
+
+Set `VITE_FOGMODE_API_BASE_URL` in your frontend hosting environment to the Function URL (no trailing slash).
+
+## 5. Delete the stack (cleanup)
+
+```powershell
+sam delete --stack-name fogmode --region ap-south-1
+```

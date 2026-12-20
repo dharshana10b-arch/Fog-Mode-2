@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
 from app.alert_engine import ConnectionAlertMonitor, compute_decision_deadline
+from app.data_paths import resolve_data_dir
 from app.models import (
     AlertEngineConfig,
     AlertEvaluationResult,
@@ -31,7 +32,7 @@ from app.models import (
     SimulationRunResponse,
 )
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEFAULT_DATA_DIR = resolve_data_dir()
 
 
 def load_fog_observations(

@@ -35,7 +35,12 @@ function describeErrorBody(text: string): string {
 /** One JSON request to the Fog Mode backend. Every API call in the app goes through here. */
 export async function request(
   path: string,
-  init: { method: "GET" | "POST"; body?: unknown; timeoutMs?: number },
+  init: {
+    method: "GET" | "POST" | "DELETE";
+    body?: unknown;
+    timeoutMs?: number;
+    headers?: Record<string, string>;
+  },
 ) {
   const base = getApiBaseUrl();
   if (!base) {
@@ -54,7 +59,11 @@ export async function request(
     response = await fetch(`${base}${path}`, {
       method: init.method,
       signal: controller.signal,
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        ...(init.headers ?? {}),
+      },
       ...(init.method === "POST" ? { body: JSON.stringify(init.body ?? {}) } : {}),
     });
     text = await response.text();

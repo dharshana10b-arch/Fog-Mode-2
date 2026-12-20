@@ -3,10 +3,15 @@
 import os
 from typing import List, Optional
 
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import Body, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.evaluation_engine import evaluate_scenarios
+from app.journeys_store import (
+    SavedJourneyPayload,
+    StoredJourney,
+    get_journey_store,
+)
 from app.models import (
     EvaluationRunRequest,
     EvaluationRunResponse,
@@ -134,3 +139,53 @@ def get_recovery_options(
 ) -> RecoveryOptionsResponse:
     """Return up to the next three alternative trains when connection recovery is needed."""
     return find_recovery_options(request)
+
+
+def _resolve_passenger_id(x_passenger_id: Optional[str]) -> str:
+    passenger = (x_passenger_id or "").strip()
+    return passenger or "guest"
+
+
+@app.post(
+    "/journeys",
+    response_model=StoredJourney,
+    status_code=201,
+    tags=["journeys"],
+)
+def create_journey(
+    payload: SavedJourneyPayload,
+    x_passenger_id: Optional[str] = Header(default=None, alias="X-Passenger-Id"),
+) -> StoredJourney:
+    """Save a passenger journey (DynamoDB when FOGMODE_TABLE is set, else in-memory)."""
+    passenger_id = _resolve_passenger_id(x_passenger_id)
+    return get_journey_store().create(passenger_id, payload)
+
+
+@app.get(
+    "/journeys",
+    response_model=List[StoredJourney],
+    tags=["journeys"],
+)
+def list_journeys(
+    x_passenger_id: Optional[str] = Header(default=None, alias="X-Passenger-Id"),
+) -> List[StoredJourney]:
+    """List saved journeys for the current passenger."""
+    passenger_id = _resolve_passenger_id(x_passenger_id)
+    return get_journey_store().list_for_passenger(passenger_id)
+
+
+@app.delete(
+    "/journeys/{journey_id}",
+    status_code=204,
+    tags=["journeys"],
+)
+def delete_journey(
+    journey_id: str,
+    x_passenger_id: Optional[str] = Header(default=None, alias="X-Passenger-Id"),
+) -> Response:
+    """Delete a saved journey for the current passenger."""
+    passenger_id = _resolve_passenger_id(x_passenger_id)
+    deleted = get_journey_store().delete(passenger_id, journey_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail=f"Journey not found: {journey_id}")
+    return Response(status_code=204)

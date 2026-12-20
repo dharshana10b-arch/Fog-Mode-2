@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode serverless API (FastAPI + Mangum on Lambda + DynamoDB)
+
+Parameters:
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: "http://localhost:5173,http://127.0.0.1:5173"
+    Description: Comma-separated frontend origins allowed by CORS.
+  CorsOriginsString:
+    Type: String
+    Default: "http://localhost:5173,http://127.0.0.1:5173"
+    Description: Same allowed origins as a single string passed to FastAPI CORS_ORIGINS.
+  TableName:
+    Type: String
+    Default: fogmode-journeys
+    Description: DynamoDB table name for saved passenger journeys.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+
+Resources:
+  JourneysTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Ref TableName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: passengerId
+          AttributeType: S
+        - AttributeName: journeyId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: passengerId
+          KeyType: HASH
+        - AttributeName: journeyId
+          KeyType: RANGE
+
+  FogModeApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../backend/
+      Handler: app.lambda_handler.handler
+      Description: Fog Mode FastAPI backend running on AWS Lambda via Mangum
+      Environment:
+        Variables:
+          FOGMODE_TABLE: !Ref JourneysTable
+          FOGMODE_DATA_DIR: /var/task/data
+          CORS_ORIGINS: !Ref CorsOriginsString
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods:
+            - GET
+            - POST
+            - DELETE
+            - OPTIONS
+          AllowHeaders:
+            - Content-Type
+            - Authorization
+            - X-Passenger-Id
+          MaxAge: 300
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Sid: FogModeJourneysTableCrud
+              Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:Query
+                - dynamodb:DeleteItem
+                - dynamodb:GetItem
+              Resource: !GetAtt JourneysTable.Arn
+
+Outputs:
+  FunctionUrl:
+    Description: Public HTTPS URL for the Fog Mode Lambda Function URL
+    Value: !GetAtt FogModeApiFunctionUrl.FunctionUrl
+  JourneysTableName:
+    Description: DynamoDB table storing saved passenger journeys
+    Value: !Ref JourneysTable

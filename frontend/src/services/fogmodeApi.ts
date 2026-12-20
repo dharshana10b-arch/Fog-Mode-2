@@ -103,6 +103,15 @@ export const fogmodeApi = {
       await request("/recovery/options", { method: "POST", body }),
       "recovery answer",
     ),
+  listJourneys: async (headers?: Record<string, string>) =>
+    request("/journeys", { method: "GET", ...(headers ? { headers } : {}) }),
+  createJourney: async (body: unknown, headers?: Record<string, string>) =>
+    request("/journeys", { method: "POST", body, ...(headers ? { headers } : {}) }),
+  deleteJourney: async (journeyId: string, headers?: Record<string, string>) =>
+    request(`/journeys/${encodeURIComponent(journeyId)}`, {
+      method: "DELETE",
+      ...(headers ? { headers } : {}),
+    }),
 };
 
 /** Sends a hand-written request and returns the raw answer; used by the backend console. */

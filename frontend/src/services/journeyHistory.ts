@@ -2,21 +2,53 @@ import { useSyncExternalStore } from "react";
 
 import type { SavedJourney, SavedJourneySummary } from "@/types/fogmode";
 
+import { getApiBaseUrl } from "./config";
+import { fogmodeApi } from "./fogmodeApi";
+
 /**
- * Local browser-only persistence for the Passenger MVP journey history.
- *
- * Limitations:
- * - Stored in window.localStorage in this browser only.
- * - Not synced across devices, not encrypted, and not a production database.
+ * Passenger journey persistence:
+ * - Tries the backend `/journeys` API (DynamoDB on AWS Lambda, in-memory locally)
+ *   when an API base URL is configured.
+ * - Falls back silently to browser localStorage if unreachable or unset.
  */
 const STORAGE_KEY = "fogmode.journeyHistory.v1";
 const DISPLAY_NAME_KEY = "fogmode.displayName.v1";
+const GUEST_ID_KEY = "fogmode.guestPassengerId.v1";
 const MAX_ITEMS = 25;
 
 const EMPTY: SavedJourney[] = [];
 const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cachedList: SavedJourney[] = EMPTY;
+
+type AuthHeaderProvider = () => Record<string, string>;
+let authHeaderProvider: AuthHeaderProvider | null = null;
+
+export function registerAuthHeaderProvider(provider: AuthHeaderProvider | null) {
+  authHeaderProvider = provider;
+}
+
+function getGuestPassengerId(): string {
+  if (typeof window === "undefined") return "guest";
+  try {
+    let existing = window.localStorage.getItem(GUEST_ID_KEY);
+    if (!existing) {
+      existing = `guest-${Math.random().toString(36).slice(2, 10)}`;
+      window.localStorage.setItem(GUEST_ID_KEY, existing);
+    }
+    return existing;
+  } catch {
+    return "guest";
+  }
+}
+
+function buildAuthHeaders(): Record<string, string> {
+  if (authHeaderProvider) {
+    const provided = authHeaderProvider();
+    if (Object.keys(provided).length > 0) return provided;
+  }
+  return { "X-Passenger-Id": getGuestPassengerId() };
+}
 
 function notify() {
   listeners.forEach((listener) => listener());
@@ -48,6 +80,28 @@ function isValidEntry(item: unknown): item is SavedJourney {
     typeof candidate.destination === "string" &&
     (hasSettings || hasCustom)
   );
+}
+
+function fromRemoteItem(raw: unknown): SavedJourney | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const item = raw as Record<string, unknown>;
+  const id = typeof item["journeyId"] === "string" ? item["journeyId"] : null;
+  if (!id) return null;
+  const converted: unknown = {
+    id,
+    label: item["label"],
+    createdAt: item["createdAt"],
+    origin: item["origin"],
+    interchange: item["interchange"],
+    destination: item["destination"],
+    ...(typeof item["firstTrainDeparture"] === "string"
+      ? { firstTrainDeparture: item["firstTrainDeparture"] }
+      : {}),
+    ...(item["settings"] ? { settings: item["settings"] } : {}),
+    ...(item["custom"] ? { custom: item["custom"] } : {}),
+    ...(item["lastSummary"] ? { lastSummary: item["lastSummary"] } : {}),
+  };
+  return isValidEntry(converted) ? converted : null;
 }
 
 export function getJourneyHistory(): SavedJourney[] {
@@ -97,7 +151,42 @@ export function saveJourneyToHistory(entry: Omit<SavedJourney, "id" | "createdAt
     createdAt: new Date().toISOString(),
   };
   writeHistory([saved, ...getJourneyHistory()]);
+
+  // Best-effort remote sync to /journeys; silent fallback to localStorage on failure.
+  if (getApiBaseUrl()) {
+    void fogmodeApi
+      .createJourney(
+        {
+          journeyId: saved.id,
+          label: saved.label,
+          origin: saved.origin,
+          interchange: saved.interchange,
+          destination: saved.destination,
+          ...(saved.firstTrainDeparture ? { firstTrainDeparture: saved.firstTrainDeparture } : {}),
+          ...(saved.settings ? { settings: saved.settings } : {}),
+          ...(saved.custom ? { custom: saved.custom } : {}),
+          ...(saved.lastSummary ? { lastSummary: saved.lastSummary } : {}),
+        },
+        buildAuthHeaders(),
+      )
+      .catch(() => {
+        // Keep local copy silently.
+      });
+  }
   return saved;
+}
+
+export async function syncJourneysFromRemote(): Promise<SavedJourney[]> {
+  if (!getApiBaseUrl()) return getJourneyHistory();
+  try {
+    const raw = await fogmodeApi.listJourneys(buildAuthHeaders());
+    if (!Array.isArray(raw)) return getJourneyHistory();
+    const mapped = raw.map(fromRemoteItem).filter((item): item is SavedJourney => item !== null);
+    writeHistory(mapped);
+    return mapped;
+  } catch {
+    return getJourneyHistory();
+  }
 }
 
 export function updateJourneyHistorySummary(id: string, summary: SavedJourneySummary) {
@@ -116,9 +205,22 @@ export function updateJourneyHistorySummary(id: string, summary: SavedJourneySum
 
 export function removeJourneyFromHistory(id: string) {
   writeHistory(getJourneyHistory().filter((item) => item.id !== id));
+  if (getApiBaseUrl()) {
+    void fogmodeApi.deleteJourney(id, buildAuthHeaders()).catch(() => {
+      // Already removed locally; ignore remote failure silently.
+    });
+  }
 }
 
 export function clearJourneyHistory() {
+  const existing = getJourneyHistory();
+  if (getApiBaseUrl()) {
+    for (const item of existing) {
+      void fogmodeApi.deleteJourney(item.id, buildAuthHeaders()).catch(() => {
+        // Silent fallback.
+      });
+    }
+  }
   if (typeof window !== "undefined") {
     try {
       window.localStorage.removeItem(STORAGE_KEY);

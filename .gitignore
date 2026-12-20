@@ -1,3 +1,6 @@
+# Bundled data copy created only for sam build
+backend/data/
+
 # Python
 __pycache__/
 *.py[cod]

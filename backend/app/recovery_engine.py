@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from app.data_paths import resolve_data_dir
 from app.models import (
     AlertState,
     AlternativeTrainService,
@@ -24,7 +25,7 @@ from app.models import (
     ScheduledTrainService,
 )
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEFAULT_DATA_DIR = resolve_data_dir()
 
 SEPARATE_BOOKING_DISCLAIMER = (
     "Alternative reserved train services generally require a separate valid booking "
