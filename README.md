@@ -1,5 +1,13 @@
 # Fog-Mode-2
+# Fog Mode
 
+Fog Mode tells a rail passenger whether they'll make their connecting train, and what to do if not. Built for Winter Hacks 2026 with AWS.
+
+**Live backend (AWS Lambda):** https://im44rgsjm3nqwcrethtprwmfry0luwdb.lambda-url.ap-south-1.on.aws/health
+**AWS services:** Lambda, DynamoDB, Cognito, CloudWatch (defined in `infrastructure/aws/template.yaml`)
+**Demo video:** <paste link after you upload>
+
+**Prototype note:** runs on sample/simulated data today. The all-India backup trains use the public CC0 `datameet/railways` timetable. Live train feeds are next.
 An uncertainty-aware railway connection protection prototype for the simulated **Delhi → Kanpur → Lucknow** corridor, combining the **Fog Mode V2** React/TanStack Start frontend with the existing **FastAPI** alert, evaluation, and recovery backend.
 
 > **Sample Data Notice:** All train schedules, ETA feeds, fog observations, evaluation scenarios, and reservation statuses in this repository are **simulated/demo data**. There is no live Indian Railways or IRCTC integration, and heuristic risk values are **not** calibrated machine-learning predictions. AWS infrastructure is **prepared as a SAM template (not deployed yet)**.
