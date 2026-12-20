@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ChevronsDown } from "lucide-react";
 
 import { FOCUS } from "@/animations/geometry";
@@ -49,7 +50,7 @@ export function HeroScene({ cinematic, onExplore }: HeroSceneProps) {
 
       <div
         data-hero-copy
-        className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[max(6.5rem,15svh)] text-center"
+        className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[max(5.75rem,14svh)] text-center sm:pt-[max(6.5rem,15svh)]"
       >
         <p className="mb-4 font-pixel text-sm uppercase tracking-[0.3em] text-cyan">
           Railway connection protection
@@ -61,13 +62,15 @@ export function HeroScene({ cinematic, onExplore }: HeroSceneProps) {
           Meet Fog Mode — intelligent railway connection protection that keeps passengers informed
           when delays, uncertainty and fog threaten their journey.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <button type="button" onClick={onExplore} className={pixelButton()}>
-            Explore the Journey
-          </button>
-          <a href="#how-it-works" className={pixelButton({ variant: "ghost" })}>
-            See How It Works
-          </a>
+        <div className="mt-7 flex justify-center sm:mt-8">
+          <Link
+            to="/journey"
+            className={pixelButton({
+              className: "min-h-14 px-10 py-4 text-lg tracking-wider sm:px-12 sm:text-xl",
+            })}
+          >
+            My Journey
+          </Link>
         </div>
       </div>
 

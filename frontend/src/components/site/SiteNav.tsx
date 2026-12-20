@@ -6,11 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { FogMark } from "./FogMark";
 
-const LINKS = [
-  { label: "Home", hash: "top" },
-  { label: "My Journey", to: "/journey" },
-  { label: "How It Works", hash: "how-it-works" },
-] as const;
+const LINKS = [{ label: "Home", hash: "top" }] as const;
 
 const linkClass =
   "inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-accent/20 hover:text-link focus-visible:outline-2 focus-visible:outline-link";
@@ -19,11 +15,21 @@ const linkClass =
  * Floating navigation, centred near the top of every page. It wears the night colours over
  * the opening story and the daylight colours once a `[data-daylight]` area is behind it.
  */
-export function SiteNav({ initialTone = "night" }: { initialTone?: "night" | "day" }) {
+export function SiteNav({
+  initialTone = "night",
+  floating = true,
+}: {
+  initialTone?: "night" | "day";
+  floating?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [day, setDay] = useState(initialTone === "day");
 
   useEffect(() => {
+    if (!floating) {
+      setDay(initialTone === "day");
+      return;
+    }
     const areas = document.querySelectorAll("[data-daylight]");
     if (areas.length === 0) return;
     const behind = new Set<Element>();
@@ -40,32 +46,21 @@ export function SiteNav({ initialTone = "night" }: { initialTone?: "night" | "da
     );
     areas.forEach((area) => observer.observe(area));
     return () => observer.disconnect();
-  }, []);
+  }, [floating, initialTone]);
   const close = () => setOpen(false);
 
-  const items = LINKS.map((link) =>
-    "to" in link ? (
-      <Link
-        key={link.label}
-        to={link.to}
-        onClick={close}
-        className={linkClass}
-        activeProps={{ className: "bg-accent/20 text-link" }}
-      >
-        {link.label}
-      </Link>
-    ) : (
-      <Link key={link.label} to="/" hash={link.hash} onClick={close} className={linkClass}>
-        {link.label}
-      </Link>
-    ),
-  );
+  const items = LINKS.map((link) => (
+    <Link key={link.label} to="/" hash={link.hash} onClick={close} className={linkClass}>
+      {link.label}
+    </Link>
+  ));
 
   return (
     <header
       data-site-nav
       className={cn(
-        "pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4",
+        "pointer-events-none z-50 flex justify-center px-4",
+        floating ? "fixed inset-x-0 top-4" : "relative w-full pt-4",
         day && "daylight",
       )}
     >

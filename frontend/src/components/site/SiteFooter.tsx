@@ -15,6 +15,13 @@ export function SiteFooter() {
             Prototype using sample railway data. Live tracking is coming next.
           </p>
           <Link
+            to="/"
+            hash="how-it-works"
+            className="text-xs text-cream/80 underline decoration-cream/40 underline-offset-4 hover:text-cream"
+          >
+            How It Works
+          </Link>
+          <Link
             to="/simulation"
             className="text-xs text-cream/70 underline decoration-cream/40 underline-offset-4 hover:text-cream"
           >

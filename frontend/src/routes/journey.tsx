@@ -25,17 +25,15 @@ export const Route = createFileRoute("/journey")({
 
 function JourneyPage() {
   return (
-    <>
-      <SiteNav initialTone="day" />
-      <Carriage eager>
-        <main className="relative px-4 pb-28 pt-28 sm:px-6">
-          <div className="relative mx-auto flex max-w-3xl flex-col gap-5">
-            <h1 className="font-pixel text-4xl text-foreground sm:text-5xl">My journey</h1>
-            <PassengerView />
-          </div>
-        </main>
-        <SiteFooter />
-      </Carriage>
-    </>
+    <Carriage eager>
+      <SiteNav initialTone="day" floating={false} />
+      <main className="relative px-4 pb-28 pt-8 sm:px-6 sm:pt-10">
+        <div className="relative mx-auto flex max-w-3xl flex-col gap-5">
+          <h1 className="font-pixel text-4xl text-foreground sm:text-5xl">My journey</h1>
+          <PassengerView />
+        </div>
+      </main>
+      <SiteFooter />
+    </Carriage>
   );
 }
