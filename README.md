@@ -159,3 +159,12 @@ npm run build
 - **No live AWS deployment executed yet:** SAM template is ready in `infrastructure/aws/template.yaml`; live `sam build`, DynamoDB, and Cognito email-code verification must be run in your AWS account.
 - **Recovery station codes:** Simulation responses omit station names; custom journeys pass their entered stations to `/recovery/options`, and non-sample routes display `"We couldn't find a direct alternative in our sample data."`.
 - **Sample train names:** `data/trains.json` contains literal `"Simulated ..."` train names returned verbatim by `/recovery/options`.
+Run the frontend locally:
+  cd frontend
+  npm install
+  create frontend/.env.local with:
+    VITE_FOGMODE_API_BASE_URL=https://im44rgsjm3nqwcrethtprwmfry0luwdb.lambda-url.ap-south-1.on.aws
+    VITE_COGNITO_USER_POOL_ID=ap-south-1_cAGMki9T9
+    VITE_COGNITO_CLIENT_ID=sjqib10rfe2qh8q3hrfjcieuk
+  npm run dev
+  open http://127.0.0.1:5173
