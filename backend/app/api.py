@@ -3,8 +3,9 @@
 import os
 from typing import List, Optional
 
-from fastapi import Body, FastAPI, Header, HTTPException, Response
+from fastapi import Body, FastAPI, Header, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
 from app.auth import resolve_passenger_id
 from app.evaluation_engine import evaluate_scenarios
@@ -23,6 +24,7 @@ from app.models import (
     SimulationRunRequest,
     SimulationRunResponse,
 )
+from app.rail_network import find_alternatives, get_train, search_stations
 from app.recovery_engine import find_recovery_options
 from app.simulation_engine import (
     get_scenario,
@@ -188,3 +190,64 @@ def delete_journey(
     if not deleted:
         raise HTTPException(status_code=404, detail=f"Journey not found: {journey_id}")
     return Response(status_code=204)
+
+
+# ---------------------------------------------------------------------------
+# CC0 Indian Railways Network Index Endpoints
+# ---------------------------------------------------------------------------
+
+
+class NetworkRecoveryRequest(BaseModel):
+    """Request payload for CC0 network-wide direct and 1-change alternatives."""
+
+    from_station: str = Field(min_length=1)
+    to_station: str = Field(min_length=1)
+    earliest_departure: str = Field(min_length=1)
+    planned_arrival: Optional[str] = None
+    max_results: int = Field(default=8, ge=1, le=30)
+
+
+@app.get("/stations", tags=["network"])
+def lookup_stations(
+    response: Response,
+    q: str = Query(default="", description="Station code or name prefix"),
+    limit: int = Query(default=10, ge=1, le=50),
+):
+    """Search CC0 Indian Railways stations by code or name prefix."""
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return search_stations(q=q, limit=limit)
+
+
+@app.get("/trains/{number}", tags=["network"])
+def lookup_train(number: str, response: Response):
+    """Return ordered timetable stops for a CC0 train number."""
+    train = get_train(number)
+    if train is None:
+        raise HTTPException(status_code=404, detail=f"Train not found: {number}")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return train
+
+
+@app.post("/recovery/network", tags=["network"])
+def get_network_recovery(request: NetworkRecoveryRequest):
+    """Return direct and 1-change alternatives from the CC0 timetable index.
+
+    Seat availability is not present in the CC0 timetable dataset, so every
+    returned option carries ``reservation_status = "UNKNOWN"``.
+    """
+    options = find_alternatives(
+        from_station=request.from_station,
+        to_station=request.to_station,
+        earliest_departure=request.earliest_departure,
+        max_results=request.max_results,
+        planned_arrival=request.planned_arrival,
+    )
+    return {
+        "from_station": request.from_station.strip().upper(),
+        "to_station": request.to_station.strip().upper(),
+        "earliest_departure": request.earliest_departure.strip(),
+        "planned_arrival": request.planned_arrival,
+        "count": len(options),
+        "options": options,
+        "source": "datameet/railways (CC0)",
+    }
