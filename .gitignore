@@ -1,3 +1,6 @@
+# Raw CC0 railways source files (not committed; built into data/rail_index.json.gz)
+data/railways_src/
+
 # Bundled data copy created only for sam build
 backend/data/
 
