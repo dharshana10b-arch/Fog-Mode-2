@@ -84,17 +84,6 @@ Resources:
           COGNITO_REGION: !Ref AWS::Region
       FunctionUrlConfig:
         AuthType: NONE
-        Cors:
-          AllowOrigins: !Ref AllowedOrigins
-          AllowMethods:
-            - GET
-            - POST
-            - DELETE
-          AllowHeaders:
-            - Content-Type
-            - Authorization
-            - X-Passenger-Id
-          MaxAge: 300
       Policies:
         - Version: "2012-10-17"
           Statement:
