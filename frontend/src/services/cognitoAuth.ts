@@ -1,10 +1,4 @@
-import {
-  AuthenticationDetails,
-  CognitoUser,
-  CognitoUserAttribute,
-  CognitoUserPool,
-  type CognitoUserSession,
-} from "amazon-cognito-identity-js";
+import { createCognitoAuth, type CognitoAuth } from "amazon-cognito-identity-js";
 import { useSyncExternalStore } from "react";
 
 import { registerAuthHeaderProvider } from "./journeyHistory";
@@ -21,13 +15,13 @@ const CLIENT_ID = ((import.meta.env["VITE_COGNITO_CLIENT_ID"] as string | undefi
 
 export const isCognitoConfigured = (): boolean => Boolean(POOL_ID && CLIENT_ID);
 
-let pool: CognitoUserPool | null = null;
-function getPool(): CognitoUserPool | null {
+let authClient: CognitoAuth | null = null;
+function getClient(): CognitoAuth | null {
   if (!isCognitoConfigured()) return null;
-  if (!pool) {
-    pool = new CognitoUserPool({ UserPoolId: POOL_ID, ClientId: CLIENT_ID });
+  if (!authClient) {
+    authClient = createCognitoAuth({ userPoolId: POOL_ID, clientId: CLIENT_ID });
   }
-  return pool;
+  return authClient;
 }
 
 let state: AuthState = {
@@ -52,87 +46,70 @@ registerAuthHeaderProvider(() =>
   state.idToken ? { Authorization: `Bearer ${state.idToken}` } : {},
 );
 
-function applySession(session: CognitoUserSession, emailHint?: string) {
-  const payload = session.getIdToken().decodePayload() as { email?: string };
-  const email = payload.email ?? emailHint ?? null;
-  emit({
-    email,
-    idToken: session.getIdToken().getJwtToken(),
-    loading: false,
-  });
+async function syncSession(client: CognitoAuth, emailHint?: string): Promise<void> {
+  try {
+    const session = await client.fetchAuthSession();
+    const idToken = session.tokens?.idToken;
+    if (!idToken) {
+      emit({ email: null, idToken: null, loading: false });
+      return;
+    }
+    const emailClaim = idToken.payload["email"];
+    const email = typeof emailClaim === "string" ? emailClaim : (emailHint ?? null);
+    emit({ email, idToken: idToken.toString(), loading: false });
+  } catch {
+    emit({ email: null, idToken: null, loading: false });
+  }
 }
 
-export function restoreCognitoSession(): Promise<void> {
-  const userPool = getPool();
-  if (!userPool) return Promise.resolve();
-  const current = userPool.getCurrentUser();
-  if (!current) return Promise.resolve();
-
+export async function restoreCognitoSession(): Promise<void> {
+  const client = getClient();
+  if (!client) return;
   emit({ loading: true });
-  return new Promise((resolve) => {
-    current.getSession((err: Error | null, session: CognitoUserSession | null) => {
-      if (err || !session || !session.isValid()) {
-        emit({ email: null, idToken: null, loading: false });
-        resolve();
-        return;
-      }
-      applySession(session, current.getUsername());
-      resolve();
-    });
+  try {
+    const user = await client.getCurrentUser();
+    await syncSession(client, user.username);
+  } catch {
+    emit({ email: null, idToken: null, loading: false });
+  }
+}
+
+export async function cognitoSignUp(email: string, password: string): Promise<void> {
+  const client = getClient();
+  if (!client) throw new Error("Account sign-up is not available right now.");
+  await client.signUp({
+    username: email.trim(),
+    password,
+    options: { userAttributes: { email: email.trim() } },
   });
 }
 
-export function cognitoSignUp(email: string, password: string): Promise<void> {
-  const userPool = getPool();
-  if (!userPool) return Promise.reject(new Error("Account sign-up is not available right now."));
-  const attrs = [new CognitoUserAttribute({ Name: "email", Value: email.trim() })];
-  return new Promise((resolve, reject) => {
-    userPool.signUp(email.trim(), password, attrs, [], (err) => {
-      if (err) {
-        reject(new Error(err.message || "Could not create account."));
-        return;
-      }
-      resolve();
-    });
+export async function cognitoConfirmSignUp(email: string, code: string): Promise<void> {
+  const client = getClient();
+  if (!client) throw new Error("Account verification is not available right now.");
+  await client.confirmSignUp({
+    username: email.trim(),
+    confirmationCode: code.trim(),
   });
 }
 
-export function cognitoConfirmSignUp(email: string, code: string): Promise<void> {
-  const userPool = getPool();
-  if (!userPool) return Promise.reject(new Error("Account verification is not available right now."));
-  const user = new CognitoUser({ Username: email.trim(), Pool: userPool });
-  return new Promise((resolve, reject) => {
-    user.confirmRegistration(code.trim(), true, (err) => {
-      if (err) {
-        reject(new Error(err.message || "Invalid verification code."));
-        return;
-      }
-      resolve();
-    });
-  });
-}
-
-export function cognitoSignIn(email: string, password: string): Promise<void> {
-  const userPool = getPool();
-  if (!userPool) return Promise.reject(new Error("Sign in is not available right now."));
-  const user = new CognitoUser({ Username: email.trim(), Pool: userPool });
-  const details = new AuthenticationDetails({ Username: email.trim(), Password: password });
-  return new Promise((resolve, reject) => {
-    user.authenticateUser(details, {
-      onSuccess: (session) => {
-        applySession(session, email.trim());
-        resolve();
-      },
-      onFailure: (err: Error) => {
-        reject(new Error(err.message || "Could not sign in."));
-      },
-    });
-  });
+export async function cognitoSignIn(email: string, password: string): Promise<void> {
+  const client = getClient();
+  if (!client) throw new Error("Sign in is not available right now.");
+  const result = await client.signIn({ username: email.trim(), password });
+  if (!result.isSignedIn) {
+    throw new Error("Additional verification is required to sign in.");
+  }
+  await syncSession(client, email.trim());
 }
 
 export function cognitoSignOut(): void {
-  const userPool = getPool();
-  userPool?.getCurrentUser()?.signOut();
+  const client = getClient();
+  if (client) {
+    void client.signOut().catch(() => {
+      // Ignore network sign-out errors and clear local state.
+    });
+  }
   emit({ email: null, idToken: null, loading: false });
 }
 

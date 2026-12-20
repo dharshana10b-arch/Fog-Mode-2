@@ -475,7 +475,7 @@ export function PassengerView() {
     );
   }
 
-  if (auth.configured && !auth.email && screen !== "demo") {
+  if (auth.configured && !auth.email) {
     return (
       <div className="flex flex-col gap-5">
         <div className="flex items-center justify-between gap-2">
