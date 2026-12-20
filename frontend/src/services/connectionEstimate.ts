@@ -206,15 +206,56 @@ export function estimateConnectionFromTimes(input: CustomJourneyInput): Connecti
   };
 }
 
+const SAMPLE_DATE = "2026-12-18";
+
+function toSampleIso(hhmm: string, dayOffset = 0): string {
+  const mins = toMinutes(hhmm);
+  const total = mins + dayOffset * 1440;
+  const days = Math.floor(total / 1440);
+  const rem = ((total % 1440) + 1440) % 1440;
+  const base = new Date(`${SAMPLE_DATE}T00:00:00Z`);
+  base.setUTCDate(base.getUTCDate() + days);
+  const hh = String(Math.floor(rem / 60)).padStart(2, "0");
+  const mm = String(rem % 60).padStart(2, "0");
+  return `${base.toISOString().slice(0, 10)}T${hh}:${mm}:00Z`;
+}
+
 export function buildCustomJourneySnapshot(input: CustomJourneyInput): JourneySnapshot {
   const est = estimateConnectionFromTimes(input);
   const firstTrain = `${input.firstTrainNumber.trim()} ${input.firstTrainName.trim()}`.trim();
   const connTrain =
     `${input.connectingTrainNumber.trim()} ${input.connectingTrainName.trim()}`.trim();
+
+  const arrMin = toMinutes(input.scheduledArrival);
+  const depMin = toMinutes(input.connectingDeparture);
+  const depDayOffset = depMin <= arrMin ? 1 : 0;
+  const etaDayOffset =
+    est.delayMinutes !== null ? Math.floor((arrMin + est.delayMinutes) / 1440) : 0;
+  const connectingDepartureIso = toSampleIso(input.connectingDeparture.trim(), depDayOffset);
+  const estimatedArrivalIso = est.expectedArrival
+    ? toSampleIso(est.expectedArrival, etaDayOffset)
+    : null;
+  const currentSimulatedTimeIso = estimatedArrivalIso ?? toSampleIso(input.scheduledArrival.trim());
+  const needsRecovery =
+    est.risk === "WARNING" || est.risk === "CRITICAL" || est.risk === "UNCERTAIN";
+
   return {
     risk: est.risk,
     headline: est.headline,
     explanation: est.explanation,
+    ...(needsRecovery
+      ? {
+          recoveryQuery: {
+            at: currentSimulatedTimeIso,
+            connectingTrain: input.connectingTrainNumber.trim(),
+            connectingDeparture: connectingDepartureIso,
+            estimatedArrival: estimatedArrivalIso,
+            minTransferMinutes: input.minTransferMinutes,
+            risk: est.risk,
+            missProbability: null,
+          },
+        }
+      : {}),
     journey: {
       origin: input.origin.trim().toUpperCase(),
       connectingStation: input.interchange.trim().toUpperCase(),

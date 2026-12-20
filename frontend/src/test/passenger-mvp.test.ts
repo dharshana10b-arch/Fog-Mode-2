@@ -140,6 +140,27 @@ describe("connection estimate from entered times", () => {
     expect(snap.eta.bufferMinutes).toBe(50);
     expect(snap.journey.estimatedArrival).toBe("23:50");
     expect(snap.risk).toBe("SAFE");
+    expect(snap.recoveryQuery).toBeUndefined();
+
+    const critical = buildCustomJourneySnapshot({
+      origin: "NDLS",
+      interchange: "CNB",
+      destination: "LKO",
+      firstTrainNumber: "12004",
+      firstTrainName: "Shatabdi",
+      connectingTrainNumber: "12180",
+      connectingTrainName: "Intercity",
+      scheduledArrival: "11:15",
+      connectingDeparture: "12:00",
+      minTransferMinutes: 20,
+      expectedDelayMinutes: 55,
+    });
+    expect(critical.risk).toBe("CRITICAL");
+    expect(critical.recoveryQuery).toMatchObject({
+      connectingTrain: "12180",
+      risk: "CRITICAL",
+      minTransferMinutes: 20,
+    });
   });
 
   it("validates stations, trains, and times steps", () => {

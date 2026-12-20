@@ -20,6 +20,7 @@ import {
   syncJourneysFromRemote,
   useLocalDisplayName,
 } from "@/services/journeyHistory";
+import { setStations } from "@/services/liveSession";
 import { MOCK_SNAPSHOTS } from "@/services/mock/mockJourney";
 import {
   RISK_LEVELS,
@@ -138,6 +139,7 @@ function JourneyDisplay({
   const j = snapshot.journey;
   const delay = delayMinutesOf(snapshot);
   const timeLeft = timeToChangeOf(snapshot);
+  const missedOrSevere = (delay !== null && delay >= 720) || timeLeft <= 0;
 
   return (
     <div className="flex flex-col gap-5">
@@ -272,14 +274,14 @@ function JourneyDisplay({
       </section>
 
       {needsAction ? (
-        <RecoveryOptions snapshot={snapshot} passenger />
+        <RecoveryOptions snapshot={snapshot} passenger missedOrSevere={missedOrSevere} />
       ) : (
         <details className="pixel-panel p-4">
           <summary className="min-h-11 flex items-center cursor-pointer font-pixel text-lg text-foreground">
             Backup trains, just in case
           </summary>
           <div className="mt-4">
-            <RecoveryOptions snapshot={snapshot} passenger />
+            <RecoveryOptions snapshot={snapshot} passenger missedOrSevere={missedOrSevere} />
           </div>
         </details>
       )}
@@ -436,6 +438,7 @@ export function PassengerView() {
         destination: item.destination,
         ...item.custom,
       };
+      setStations({ current: input.interchange, destination: input.destination });
       setCustomSnapshot(buildCustomJourneySnapshot(input));
       setActiveId(item.id);
       setScreen("custom");
@@ -450,6 +453,7 @@ export function PassengerView() {
       <AddJourneyForm
         onCancel={() => setScreen("welcome")}
         onCreated={(saved, input) => {
+          setStations({ current: input.interchange, destination: input.destination });
           setCustomSnapshot(buildCustomJourneySnapshot(input));
           setActiveId(saved.id);
           setScreen("custom");

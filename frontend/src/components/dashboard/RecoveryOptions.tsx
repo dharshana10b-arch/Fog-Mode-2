@@ -52,9 +52,11 @@ function OptionRow({ option, passenger }: { option: RecoveryOption; passenger: b
 export function RecoveryOptions({
   snapshot,
   passenger = false,
+  missedOrSevere = false,
 }: {
   snapshot: JourneySnapshot;
   passenger?: boolean;
+  missedOrSevere?: boolean;
 }) {
   const recovery = useRecoveryBoard(snapshot);
   const { board } = recovery;
@@ -69,7 +71,13 @@ export function RecoveryOptions({
 
   return (
     <Panel
-      title={passenger ? "Backup trains" : "Recovery Options"}
+      title={
+        passenger
+          ? missedOrSevere
+            ? "Other ways to reach your destination"
+            : "Backup trains"
+          : "Recovery Options"
+      }
       icon={LifeBuoy}
       className="lg:col-span-7"
       aside={
@@ -105,10 +113,10 @@ export function RecoveryOptions({
             : "Asking the backend for alternative services…"}
         </p>
       ) : recovery.error ? (
-        <div role="alert" className="py-6 text-center text-sm text-risk-critical">
+        <div role="alert" className="py-6 text-center text-sm text-muted-foreground">
           <p>
             {passenger
-              ? "We couldn't check later trains right now. Please try again in a moment."
+              ? "We couldn't find a direct alternative in our sample data."
               : recovery.error instanceof Error
                 ? recovery.error.message
                 : "The recovery search failed."}
@@ -124,7 +132,9 @@ export function RecoveryOptions({
           )}
           {(passenger ? allCombined : sortedOptions).length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
-              No later trains are listed for this route right now.
+              {passenger
+                ? "We couldn't find a direct alternative in our sample data."
+                : "No later trains are listed for this route right now."}
             </p>
           ) : (
             <ul className="mt-3 flex flex-col gap-2">
