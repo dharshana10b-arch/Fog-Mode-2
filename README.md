@@ -1,8 +1,33 @@
 # Fog-Mode-2
 
-An uncertainty-aware railway connection protection prototype for the simulated **Delhi → Kanpur → Lucknow** corridor, combining the **Fog Mode V2** React/TanStack Start frontend with the existing **FastAPI** simulation, alert, evaluation, and recovery backend.
+An uncertainty-aware railway connection protection prototype for the simulated **Delhi → Kanpur → Lucknow** corridor, combining the **Fog Mode V2** React/TanStack Start frontend with the existing **FastAPI** alert, evaluation, and recovery backend.
 
-> **Simulated Data Notice:** All train schedules, ETA feeds, fog observations, evaluation scenarios, and reservation statuses in this repository are **simulated/demo data**. There is no real-time Indian Railways or IRCTC integration, no authentication or database persistence, and heuristic miss probabilities are **not** calibrated machine-learning predictions. AWS deployment is **not** implemented yet.
+> **Sample Data Notice:** All train schedules, ETA feeds, fog observations, evaluation scenarios, and reservation statuses in this repository are **simulated/demo data**. There is no live Indian Railways or IRCTC integration, and heuristic risk values are **not** calibrated machine-learning predictions. AWS infrastructure is **prepared as a SAM template (not deployed yet)**.
+
+---
+
+## Where AWS Fits
+
+```mermaid
+flowchart LR
+    Browser["Passenger Browser (React / TanStack Start)"] -->|HTTPS + CORS| FnUrl["AWS Lambda Function URL"]
+    FnUrl --> Lambda["AWS Lambda (python3.12, 1024 MB, 30 s) — FastAPI + Mangum"]
+    Lambda --> DynamoDB["Amazon DynamoDB (fogmode-journeys)"]
+    Lambda --> CloudWatch["Amazon CloudWatch Logs"]
+    Browser -.->|Optional Sign-up / Sign-in JWT| Cognito["Amazon Cognito User Pool"]
+    Lambda -.->|JWKS ID token check| Cognito
+```
+
+- **AWS Lambda (via Mangum):** Runs the existing FastAPI engines (`app.lambda_handler.handler`) serverlessly without managing EC2 servers.
+- **Lambda Function URL:** Exposes a single HTTPS endpoint with configurable CORS directly to the browser (no API Gateway boilerplate).
+- **Amazon DynamoDB (`fogmode-journeys`):** Pay-per-request NoSQL table (`PK: passengerId`, `SK: journeyId`) storing saved passenger journeys.
+- **Amazon CloudWatch Logs:** Captures Lambda invocation, error, and latency logs automatically for debugging.
+- **Amazon Cognito (User Pool + Web Client):** Optional email sign-up/verification/sign-in issuing JWT ID tokens verified via JWKS by the backend.
+
+**What is NOT on AWS yet:**
+- The **frontend** is not hosted on AWS yet (runs locally with Vite or can be deployed to any static/edge host).
+- **Railway data** is bundled sample JSON (`data/`), not a live railway or weather feed.
+- **No AWS stack has been deployed** — see [infrastructure/aws/README.md](infrastructure/aws/README.md) for exact PowerShell deploy/cleanup commands.
 
 ---
 
@@ -10,107 +35,87 @@ An uncertainty-aware railway connection protection prototype for the simulated *
 
 ```text
 Fog-Mode-2/
-├── backend/                  # FastAPI backend (Python) — entrypoint: app.api:app
+├── backend/                  # FastAPI backend (Python) — local: app.api:app, Lambda: app.lambda_handler.handler
 │   ├── app/
 │   │   ├── api.py            # REST endpoints & CORS configuration
+│   │   ├── auth.py           # Cognito ID token (JWKS) verification + local guest fallback
+│   │   ├── data_paths.py     # Resolves data/ in env override, Lambda bundle, or repo root
+│   │   ├── journeys_store.py # DynamoDB store (FOGMODE_TABLE) + in-memory local fallback
+│   │   ├── lambda_handler.py # Mangum ASGI adapter for AWS Lambda
 │   │   ├── models.py         # Pydantic request/response schemas
 │   │   ├── alert_engine.py   # Decision deadline, fog uncertainty, hysteresis, dedup
 │   │   ├── simulation_engine.py # Deterministic scenario simulation engine
 │   │   ├── evaluation_engine.py # Comparison vs Baseline A and Baseline B
-│   │   ├── recovery_engine.py   # Next-three-services recovery recommendations
-│   │   └── lambda_handler.py    # Placeholder for future AWS Lambda phase
-│   ├── tests/                # 49 pytest unit & API tests
+│   │   └── recovery_engine.py   # Next-three-services recovery recommendations
+│   ├── tests/                # 56 pytest unit, API, Mangum, and mocked-JWKS auth tests
 │   └── requirements.txt
-├── data/                     # Simulated JSON datasets (DEL-CNB-LKO corridor)
+├── data/                     # Sample JSON datasets (DEL-CNB-LKO corridor)
 │   ├── scenarios.json        # 50 reproducible simulated scenarios (SCN-001..SCN-050)
-│   ├── trains.json           # 17 simulated trains (incoming, connecting, alternative)
-│   ├── reservations.json     # 13 simulated reservation records (all 5 statuses)
-│   ├── fog_observations.json # 7 simulated fog severity & visibility observations
-│   └── stations.json         # 8 simulated corridor stations
+│   ├── trains.json           # 17 sample trains (incoming, connecting, alternative)
+│   ├── reservations.json     # 13 sample reservation records (all 5 statuses)
+│   ├── fog_observations.json # 7 sample fog severity & visibility observations
+│   └── stations.json         # 8 sample corridor stations
 ├── frontend/                 # Fog Mode V2 primary frontend (React + TanStack Start + Vite)
 │   ├── public/assets/        # 7 local pixel-art .webp scene assets
 │   └── src/
 │       ├── routes/
-│       │   ├── index.tsx     # / — Cinematic winter railway landing experience
-│       │   ├── journey.tsx   # /journey — Passenger-first "My Journey" view
-│       │   └── simulation.tsx # /simulation — Tech Lab (monitor, evaluation, API console)
-│       ├── components/
-│       │   ├── passenger/    # PassengerView.tsx, messages.ts (plain-language verdicts)
-│       │   ├── dashboard/    # Tech Lab & collapsible technical-details panels
-│       │   ├── scenes/       # Cinematic winter railway scenes
-│       │   ├── animations/   # Snowfall, steam, locomotive, train window
-│       │   ├── site/         # Navigation (desktop + mobile quick tabs), footer, badges
-│       │   └── ui/           # shadcn/Radix UI primitives
-│       ├── services/         # config.ts, http.ts, fogmodeApi.ts, schemas.ts,
-│       │                     # adapters.ts, liveSession.ts, mock/mockJourney.ts
-│       ├── hooks/            # React Query hooks for health, scenarios, simulation, recovery
-│       ├── types/            # View-model TypeScript types
-│       └── test/             # Vitest tests (routing, data-mode contract, assets, helpers)
-├── docs/
-├── infrastructure/
-└── .env.example              # Shared environment variable reference
+│       │   ├── index.tsx     # / — Cinematic winter railway landing page + "My Journey" CTA
+│       │   ├── journey.tsx   # /journey — Passenger welcome, 3-step form, Cognito gate, backup trains
+│       │   └── simulation.tsx # /simulation — Hidden Tech Lab ("For judges" footer link)
+│       ├── components/       # passenger/, dashboard/, scenes/, animations/, site/, ui/
+│       ├── services/         # config.ts, http.ts, fogmodeApi.ts, schemas.ts, adapters.ts,
+│       │                     # connectionEstimate.ts, journeyHistory.ts, cognitoAuth.ts
+│       └── test/             # 23 Vitest tests (routing, data mode, assets, estimator, sorting)
+└── infrastructure/aws/
+    ├── template.yaml         # AWS SAM template (Lambda 1024MB/30s, Function URL, DynamoDB, Cognito)
+    └── README.md             # Exact PowerShell sam build / deploy / cleanup commands
 ```
 
 ---
 
-## Frontend Routes
+## API Endpoints
 
-- **`/` (`index.tsx`)** — Cinematic pixel-art winter railway landing page with scroll scenes, snowfall, steam, and locomotive animations.
-- **`/journey` (`journey.tsx`)** — Passenger-first experience (`PassengerView.tsx` + `messages.ts`): plain-language verdict card, readable `JetBrains Mono` (`font-num`) tabular numbers for train IDs/times/delays/countdowns, backup train suggestions (with reservation status & separate-booking disclaimer), backend connection pill, and collapsible **Technical details**.
-- **`/simulation` (`simulation.tsx`)** — **Tech Lab** for judges and developers: Data Mode switch (`Mock data` / `Live backend`), scenario runner with step-through timeline scrubber, `Simulated evaluation` runner (`POST /evaluation/run` across 50 scenarios), and raw `Backend API Console` for all 5 endpoints.
-
----
-
-## Technology Stack
-
-- **Backend:** Python (`backend/.venv`, Python 3.14), FastAPI (`app.api:app`), Uvicorn, Pydantic v2, Pytest, HTTPX.
-- **Frontend:** React 19, TypeScript 5.8, TanStack Start + Router + Query, Vite 8, Tailwind CSS v4, Zod v4 (runtime contract validation), GSAP (ScrollTrigger), Lucide Icons, Vitest, Testing Library, ESLint, Prettier.
-- **Lockfile note:** `frontend/bun.lock` is preserved from the Lovable export; `npm install` / `package-lock.json` is used locally when `bun` is not installed.
-
----
-
-## Backend API Integration
-
-All 5 FastAPI endpoints are connected through the centralized frontend service layer (`src/services/config.ts` → `http.ts` → `fogmodeApi.ts` → `schemas.ts` → `adapters.ts`):
-
-| Method | Path | Purpose | Status |
+| Method | Path | Purpose | Local / AWS |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Backend liveness (`status`, `service`, `stage`, `simulated_data`) | Connected & verified |
-| `GET` | `/simulation/scenarios` | Lists the 50 predefined simulated scenarios (`SCN-001`–`SCN-050`) | Connected & verified |
-| `POST` | `/simulation/run` | Runs a simulated scenario (ETA timeline, fog, uncertainty, alerts) | Connected & verified |
-| `POST` | `/evaluation/run` | Scores Fog Mode vs. Baseline A (`Delay > 10m`) and Baseline B (`ETA > Departure`) | Connected & verified |
-| `POST` | `/recovery/options` | Returns up to 3 alternative trains with reservation status & separate-booking disclaimer | Connected & verified |
+| `GET` | `/health` | Backend liveness (`status`, `service`, `stage`, `simulated_data`) | Both |
+| `GET` | `/simulation/scenarios` | Lists the 50 predefined sample scenarios (`SCN-001`–`SCN-050`) | Both |
+| `POST` | `/simulation/run` | Runs a scenario simulation (ETA timeline, fog, uncertainty, alerts) | Both |
+| `POST` | `/evaluation/run` | Scores Fog Mode vs. Baseline A (`Delay > 10m`) and Baseline B (`ETA > Departure`) | Both |
+| `POST` | `/recovery/options` | Returns up to 3 alternative trains with reservation status & disclaimer | Both |
+| `POST` | `/journeys` | Saves a passenger journey (Cognito `sub` when configured, else guest header) | DynamoDB / in-memory |
+| `GET` | `/journeys` | Lists saved journeys for the current passenger | DynamoDB / in-memory |
+| `DELETE` | `/journeys/{journeyId}` | Deletes a saved journey for the current passenger | DynamoDB / in-memory |
 
-Live mode (`VITE_FOGMODE_DATA_MODE=live`) never silently falls back to mock data. Distinct UI states exist for connected, unreachable, loading, invalid response, no journey data, and HTTP errors.
+When the backend is unreachable or unset, the frontend silently falls back to built-in demo data and `localStorage` so passenger screens never show raw errors, CORS messages, or `localhost`.
 
 ---
 
 ## Environment Variables
 
-### Backend (optional)
-- `CORS_ORIGINS` — comma-separated allowed origins (default: `http://localhost:5173,http://127.0.0.1:5173`).
+### Backend (optional locally, set by SAM on AWS)
+- `CORS_ORIGINS` — comma-separated allowed origins (default: `http://localhost:5173,http://127.0.0.1:5173`)
+- `FOGMODE_TABLE` — DynamoDB table name (unset locally → in-memory store)
+- `FOGMODE_DATA_DIR` — override path to `data/`
+- `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `COGNITO_REGION` — enables JWT verification on `/journeys` (unset locally → `X-Passenger-Id` / `guest` fallback)
 
 ### Frontend (`frontend/.env.local`, copied from `frontend/.env.example`)
-- `VITE_FOGMODE_API_BASE_URL` — FastAPI base URL (local dev: `http://127.0.0.1:8000`; fallback alias `VITE_API_BASE_URL` is also checked).
-- `VITE_FOGMODE_DATA_MODE` — `live` (reads FastAPI backend, never falls back to mock) or `mock` (built-in demo journey).
+- `VITE_FOGMODE_API_BASE_URL` — FastAPI base URL (local: `http://127.0.0.1:8000`; fallback alias `VITE_API_BASE_URL`)
+- `VITE_FOGMODE_DATA_MODE` — `live` (falls back silently to demo if unreachable) or `mock`
+- `VITE_COGNITO_USER_POOL_ID`, `VITE_COGNITO_CLIENT_ID` — optional Cognito IDs (unset locally → guest local profile)
 
-`frontend/.env.local` is gitignored and must not be committed.
+Never commit `.env` or `.env.local` files.
 
 ---
 
 ## Running Locally
 
-### 1. Start the FastAPI Backend
-
 ```powershell
-cd backend
+# Terminal 1 — FastAPI Backend
+cd C:\Users\dhars\OneDrive\Documents\Fog-Mode-2\backend
 .\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
-```
 
-### 2. Configure and Start the Frontend
-
-```powershell
-cd frontend
+# Terminal 2 — Fog Mode V2 Frontend
+cd C:\Users\dhars\OneDrive\Documents\Fog-Mode-2\frontend
 Copy-Item .env.example .env.local   # if not already present
 npm install                         # if not already installed
 npm run dev
@@ -119,23 +124,19 @@ npm run dev
 Open:
 - Landing page: `http://127.0.0.1:5173/`
 - Passenger view (**My Journey**): `http://127.0.0.1:5173/journey`
-- **Tech Lab**: `http://127.0.0.1:5173/simulation`
-
-To test **Recovery Options** against `POST /recovery/options` in live mode, enter simulated station codes from `data/trains.json` (for example `CNB` → `LKO`, `CNB` → `PRYJ`, or `LKO` → `GKP`).
+- **Tech Lab** (linked via `"For judges"` in footer): `http://127.0.0.1:5173/simulation`
 
 ---
 
 ## Testing & Verification
 
-### Backend Tests (49 tests)
 ```powershell
-cd backend
+# Backend (56 tests)
+cd C:\Users\dhars\OneDrive\Documents\Fog-Mode-2\backend
 .\.venv\Scripts\python.exe -m pytest -v
-```
 
-### Frontend Tests, Typecheck, Lint, and Build
-```powershell
-cd frontend
+# Frontend (23 tests + typecheck + lint + production build)
+cd C:\Users\dhars\OneDrive\Documents\Fog-Mode-2\frontend
 npm test
 npx tsc --noEmit
 npm run lint
@@ -146,8 +147,7 @@ npm run build
 
 ## Known Limitations
 
-- **Simulated data only:** All schedules, ETAs, fog observations, evaluation metrics (50 scenarios), and reservation statuses are simulated. No live railway feeds or IRCTC bookings are integrated.
-- **No station names in simulation response:** Recovery searches require station codes (`CNB` → `LKO`, `CNB` → `PRYJ`, `LKO` → `GKP`) to be entered in `RecoveryStations`.
-- **Minor copy observation on `/journey`:** `PassengerView.tsx` `whyBullets()` checks fog intensity, staleness, and `bufferMinutes < 20`, so a delayed early snapshot with no fog and a 45-min buffer can show `"Nothing unusual on your route right now"` even though the delay line shows `"About 28 min late"`.
-- **Dataset gaps:** No inline `LIGHT` fog scenarios in `scenarios.json`; `PRYJ`/`GKP` appear in `trains.json` but not `stations.json`; no separate held-out evaluation split yet.
-- **No auth, database, or AWS deployment:** No authentication, server-side database, caching, background workers, rate limiting, or AWS resources are deployed yet.
+- **Sample data only:** All schedules, ETAs, fog observations, evaluation metrics (50 synthetic scenarios), and reservation statuses are sample data — no live railway or IRCTC integration yet.
+- **No live AWS deployment executed yet:** SAM template is ready in `infrastructure/aws/template.yaml`; live `sam build`, DynamoDB, and Cognito email-code verification must be run in your AWS account.
+- **Recovery station codes:** Simulation responses omit station names; custom journeys pass their entered stations to `/recovery/options`, and non-sample routes display `"We couldn't find a direct alternative in our sample data."`.
+- **Sample train names:** `data/trains.json` contains literal `"Simulated ..."` train names returned verbatim by `/recovery/options`.

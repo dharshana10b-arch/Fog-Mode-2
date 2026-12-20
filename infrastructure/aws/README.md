@@ -1,9 +1,10 @@
 # Fog Mode — AWS Serverless Deployment (SAM)
 
 This deploys:
-- **AWS Lambda** (`python3.12`, 512 MB, 30 s) running FastAPI via **Mangum** (`app.lambda_handler.handler`)
+- **AWS Lambda** (`python3.12`, 1024 MB, 30 s) running FastAPI via **Mangum** (`app.lambda_handler.handler`)
 - **Lambda Function URL** with CORS controlled by `AllowedOrigins`
 - **Amazon DynamoDB** table `fogmode-journeys` (`PAY_PER_REQUEST`, PK `passengerId`, SK `journeyId`)
+- **Amazon Cognito** User Pool (`fogmode-users`, email sign-in, auto-verify, min password 8) + secretless web `UserPoolClient` (`UserPoolId` and `ClientId` outputs)
 - Least-privilege IAM policy scoped solely to the `fogmode-journeys` table ARN
 
 > Do **not** deploy with secrets committed to Git. All commands below are PowerShell.
@@ -23,7 +24,7 @@ Copy-Item -Recurse -Force .\data .\backend\data
 sam build --template-file .\infrastructure\aws\template.yaml
 ```
 
-*(Note: add `backend/data/` to `.gitignore` so bundled copies aren't committed.)*
+*(Note: `backend/data/` is already in `.gitignore` so bundled copies are not committed.)*
 
 ## 2. Deploy (guided, region `ap-south-1`, stack `fogmode`)
 
@@ -33,15 +34,17 @@ sam deploy --guided --stack-name fogmode --region ap-south-1 --capabilities CAPA
 
 Accept defaults or pass your deployed frontend origin(s) for `AllowedOrigins` and `CorsOriginsString`.
 
-## 3. Find the deployed Function URL
+## 3. Find the deployed Function URL and Cognito IDs
 
 ```powershell
 aws cloudformation describe-stacks `
   --stack-name fogmode `
   --region ap-south-1 `
-  --query "Stacks[0].Outputs[?OutputKey=='FunctionUrl'].OutputValue" `
-  --output text
+  --query "Stacks[0].Outputs" `
+  --output table
 ```
+
+Copy `FunctionUrl` (no trailing slash) into `VITE_FOGMODE_API_BASE_URL`, `UserPoolId` into `VITE_COGNITO_USER_POOL_ID`, and `ClientId` into `VITE_COGNITO_CLIENT_ID`.
 
 Verify health:
 
